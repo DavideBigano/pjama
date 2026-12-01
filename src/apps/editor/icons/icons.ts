@@ -3,12 +3,16 @@
  * Import icons from here, never from `lucide-react` directly, so each concept keeps one icon.
  */
 import {
+    ArrowDownUp,
+    ArrowRightLeft,
     Box,
     Braces,
     ClipboardCheck,
     Code,
     Cpu,
     FlaskConical,
+    GitMerge,
+    Link2,
     ListChecks,
     type LucideIcon,
     PanelsTopLeft,
@@ -16,12 +20,16 @@ import {
     Plug,
     Route,
     Scale,
+    Shapes,
+    ShieldCheck,
     User,
 } from 'lucide-react';
 
 export type { LucideIcon as Icon } from 'lucide-react';
 export {
-    ArrowRightLeft as RelationshipIcon,
+    ArrowDownUp as ContainmentIcon,
+    ArrowDownUp as ImplementationIcon,
+    ArrowRightLeft as DependencyIcon,
     Box as ComponentIcon,
     Braces as TypeIcon,
     ChevronDown as SuggestionsIcon,
@@ -32,6 +40,7 @@ export {
     Ellipsis as MenuIcon,
     FlaskConical as TestIcon,
     GitMerge as DerivationIcon,
+    Link2 as RelationshipIcon,
     ListChecks as RequirementIcon,
     PanelsTopLeft as MockupIcon,
     Paperclip as ResourceIcon,
@@ -39,6 +48,7 @@ export {
     Plus as AddIcon,
     Route as UseCaseIcon,
     Scale as DecisionIcon,
+    Shapes as GenericItemIcon,
     ShieldAlert as UnenforcedIcon,
     ShieldCheck as EnforcedIcon,
     Tag as CategoryIcon,
@@ -61,9 +71,19 @@ const ITEM_TYPE_ICONS: Record<string, LucideIcon> = {
     '@pjama/decision': Scale,
     '@pjama/review': ClipboardCheck,
     '@pjama/test': FlaskConical,
+    '@pjama/containment': ArrowDownUp,
+    '@pjama/implementation': ArrowDownUp,
+    '@pjama/dependency': ArrowRightLeft,
+    '@pjama/derivation': GitMerge,
+    '@pjama/enforcement': ShieldCheck,
 };
 
-/** The icon of a primary item type, if it has one. */
-export function findItemIcon(type: string): LucideIcon | undefined {
-    return ITEM_TYPE_ICONS[type];
+/** Given an item type, returns the associated icon. */
+export function getItemIcon(type: string): LucideIcon {
+    /** generic relationships, named `<source>-to-<target>`. */
+    const PJAMA_LINK_TYPE = /^@pjama\/[a-z-]+-to-[a-z-]+$/;
+
+    return (
+        ITEM_TYPE_ICONS[type] ?? (PJAMA_LINK_TYPE.test(type) ? Link2 : Shapes)
+    );
 }
