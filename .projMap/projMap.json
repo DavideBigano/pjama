@@ -2043,7 +2043,9 @@
         "requirements": [
           "REQ-435",
           "REQ-436",
-          "REQ-437"
+          "REQ-437",
+          "REQ-489",
+          "REQ-490"
         ]
       },
       "partOf": [
@@ -2973,6 +2975,17 @@
         "REQ-463",
         "REQ-464",
         "REQ-465"
+      ]
+    },
+    {
+      "id": "REL-120",
+      "label": "The item chip shortens an unnamed item's id as the id pill does",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-121",
+      "to": "COM-129",
+      "reliesOn": [
+        "REQ-463"
       ]
     }
   ],
@@ -5455,8 +5468,8 @@
     {
       "id": "REQ-433",
       "label": "Item kind icons",
-      "summary": "The icon set has one icon per kind of item in the map, relationships included.",
-      "notes": "`ComponentIcon`, `RequirementIcon`, `UseCaseIcon`, `InterfaceIcon`, `SnippetIcon`, `TypeIcon`, `MockupIcon`, `TechnologyIcon`, `ActorIcon`, `ResourceIcon`, `DecisionIcon`, `ReviewIcon`, `TestIcon`, `RelationshipIcon`",
+      "summary": "The icon set has one icon per kind of item in the map, and for the relationships people tell apart, with a shared link icon for pjama's other relationships and a generic item icon for every other type.",
+      "notes": "`ComponentIcon`, `RequirementIcon`, `UseCaseIcon`, `InterfaceIcon`, `SnippetIcon`, `TypeIcon`, `MockupIcon`, `TechnologyIcon`, `ActorIcon`, `ResourceIcon`, `DecisionIcon`, `ReviewIcon`, `TestIcon`\n- **Relationships:** `ContainmentIcon` and `ImplementationIcon` (the same up-down arrows: specs pass down a hierarchy), `DependencyIcon` (left-right arrows: one component uses another), `DerivationIcon`, `EnforcedIcon`\n- **Other relationships** (`@pjama/<source>-to-<target>`): `RelationshipIcon`\n- **Anything else** (sub-items, other namespaces): `GenericItemIcon`",
       "verifiedBy": []
     },
     {
@@ -5468,7 +5481,7 @@
     {
       "id": "REQ-435",
       "label": "Item identity",
-      "summary": "Shows the item's type icon and name, or \"Unnamed\" when it has no name.",
+      "summary": "Shows the item's type icon, or a generic item icon for a type without one, and its name. Without a name, it shows its type, without the namespace and in sentence case (`@pjama/use-case` reads `Use case`), followed by the short id the id pill shows.",
       "verifiedBy": []
     },
     {
@@ -5780,6 +5793,18 @@
       "id": "REQ-488",
       "label": "Code stands out on hover",
       "summary": "Code blocks and inline code stay visibly darker than the notes around them, whether or not the notes are hovered.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-489",
+      "label": "Long names truncate",
+      "summary": "A name too long for the space the chip has is cut short with an ellipsis, and shows in full on hover, so the chip never overflows its container.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-490",
+      "label": "Keyboard focus rings",
+      "summary": "The link and the remove button each show a focus ring when reached from the keyboard.",
       "verifiedBy": []
     }
   ],
