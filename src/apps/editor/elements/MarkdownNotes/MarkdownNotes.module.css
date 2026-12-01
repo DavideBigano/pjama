@@ -45,7 +45,7 @@
 .notes code {
     padding: 0 var(--space-2xs);
     border-radius: var(--radius-sm);
-    background: var(--color-surface-sunken);
+    background: var(--color-fill-code);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { describe, expect, test } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { MarkdownNotes } from './MarkdownNotes';
 
@@ -20,6 +21,22 @@ function Frame({ children }: { children: ReactNode }) {
 }
 
 describe('MarkdownNotes', () => {
+    test('hovered, with code', async () => {
+        const screen = await render(
+            <MarkdownNotes
+                value={
+                    'See `validateName`\n\n```\nconst name = input.trim();\n```'
+                }
+                onChange={() => {}}
+            />,
+            { wrapper: Frame },
+        );
+        await userEvent.hover(screen.getByText('validateName'));
+        await expect
+            .element(screen.getByTestId('frame'))
+            .toMatchScreenshot('hovered-with-code');
+    });
+
     test('code block', async () => {
         const screen = await render(
             <MarkdownNotes
