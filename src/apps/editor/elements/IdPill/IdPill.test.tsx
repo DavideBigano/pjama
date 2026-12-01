@@ -28,7 +28,9 @@ describe('IdPill', () => {
         const screen = await render(<IdPill id={id} />);
         await screen.getByRole('button', { name: 'Copy id 4f1c2a9e' }).click();
 
-        await expect.element(screen.getByText('Copied')).toBeVisible();
+        await expect
+            .element(screen.getByRole('status'))
+            .toHaveTextContent('Copied: 4f1c2a9e');
     });
 
     test('shows the trimmed id again once the confirmation ends', async () => {
@@ -51,6 +53,8 @@ describe('IdPill', () => {
         const screen = await render(<IdPill id={id} />);
         await screen.getByRole('button', { name: 'Copy id 4f1c2a9e' }).click();
 
-        await expect.element(screen.getByText('Copy failed')).toBeVisible();
+        await expect
+            .element(screen.getByRole('status'))
+            .toHaveTextContent('Failed: 4f1c2a9e');
     });
 });
