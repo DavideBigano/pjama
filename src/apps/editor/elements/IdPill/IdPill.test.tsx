@@ -12,32 +12,45 @@ describe('getShortId', () => {
 
 describe('IdPill', () => {
     test('copies the full id when clicked', async () => {
-        const copy = vi.fn(async () => {});
-        const screen = await render(<IdPill id={id} copy={copy} />);
+        const writeText = vi
+            .spyOn(navigator.clipboard, 'writeText')
+            .mockResolvedValue();
+
+        const screen = await render(<IdPill id={id} />);
         await screen.getByRole('button', { name: 'Copy id 4f1c2a9e' }).click();
-        expect(copy).toHaveBeenCalledWith(id);
+
+        expect(writeText).toHaveBeenCalledWith(id);
     });
 
-    test('confirms the copy', async () => {
-        const screen = await render(<IdPill id={id} copy={async () => {}} />);
+    test('visually confirms the copy', async () => {
+        vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+
+        const screen = await render(<IdPill id={id} />);
         await screen.getByRole('button', { name: 'Copy id 4f1c2a9e' }).click();
+
         await expect.element(screen.getByText('Copied')).toBeVisible();
     });
 
     test('shows the trimmed id again once the confirmation ends', async () => {
         vi.useFakeTimers();
-        const screen = await render(<IdPill id={id} copy={async () => {}} />);
+        vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+
+        const screen = await render(<IdPill id={id} />);
         await screen.getByRole('button', { name: 'Copy id 4f1c2a9e' }).click();
         await vi.advanceTimersByTimeAsync(1500);
         vi.useRealTimers();
+
         await expect.element(screen.getByText('4f1c2a9e')).toBeVisible();
     });
 
     test('tells when the copy failed', async () => {
-        const screen = await render(
-            <IdPill id={id} copy={() => Promise.reject(new Error('denied'))} />,
+        vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(
+            new Error('denied'),
         );
+
+        const screen = await render(<IdPill id={id} />);
         await screen.getByRole('button', { name: 'Copy id 4f1c2a9e' }).click();
+
         await expect.element(screen.getByText('Copy failed')).toBeVisible();
     });
 });

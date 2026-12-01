@@ -7,11 +7,9 @@ const FEEDBACK_MS = 1500;
 export type CopyOutcome = 'copied' | 'failed';
 
 /** Copies text, keeping the outcome for a moment so the UI can tell whether it worked. */
-export function useCopy(
-    copyFn: (text: string) => Promise<void> = writeToClipboard,
-): {
+export function useClipboard(): {
     outcome: CopyOutcome | null;
-    copyText: (text: string) => void;
+    copy: (text: string) => void;
 } {
     const [outcome, setOutcome] = useState<CopyOutcome | null>(null);
 
@@ -23,16 +21,11 @@ export function useCopy(
         return () => clearTimeout(timeout);
     }, [outcome]);
 
-    const copyText = (text: string) => {
-        copyFn(text).then(
+    const copy = (text: string) => {
+        navigator.clipboard.writeText(text).then(
             () => setOutcome('copied'),
             () => setOutcome('failed'),
         );
     };
-    return { outcome, copyText };
-}
-
-/** Writes the text to the browser's clipboard. */
-function writeToClipboard(text: string): Promise<void> {
-    return navigator.clipboard.writeText(text);
+    return { outcome, copy };
 }

@@ -1,6 +1,6 @@
 import { type ComponentProps, useRef } from 'react';
 import type { ExtraProps } from 'react-markdown';
-import { useCopy } from '../../hooks/useCopy';
+import { useClipboard } from '../../hooks/useClipboard';
 import { CopyIcon } from '../../icons/icons';
 import { IconButton } from '../IconButton/IconButton';
 import styles from './CodeBlock.module.css';
@@ -12,7 +12,7 @@ type CodeBlockProps = ComponentProps<'pre'> & ExtraProps;
 /** A fenced code block, under its language if set, with a button in its corner copying its code. */
 export function CodeBlock({ node, children, ...props }: CodeBlockProps) {
     const pre = useRef<HTMLPreElement>(null);
-    const { outcome, copyText } = useCopy();
+    const { outcome, copy } = useClipboard();
     const language = findLanguage(node);
 
     return (
@@ -28,9 +28,7 @@ export function CodeBlock({ node, children, ...props }: CodeBlockProps) {
                     icon={CopyIcon}
                     label="Copy code"
                     onClick={() =>
-                        copyText(
-                            pre.current?.textContent?.replace(/\n$/, '') ?? '',
-                        )
+                        copy(pre.current?.textContent?.replace(/\n$/, '') ?? '')
                     }
                 />
             </div>
