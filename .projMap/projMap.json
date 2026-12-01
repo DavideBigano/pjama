@@ -2262,7 +2262,9 @@
         "requirements": [
           "REQ-463",
           "REQ-464",
-          "REQ-465"
+          "REQ-465",
+          "REQ-491",
+          "REQ-492"
         ]
       },
       "partOf": [
@@ -5661,7 +5663,7 @@
     {
       "id": "REQ-465",
       "label": "Copy outcome",
-      "summary": "After a click the pill briefly tells whether the copy worked or failed, then shows the trimmed id again.",
+      "summary": "After a click the pill briefly reads \"Copied\" or \"Failed\", then shows the trimmed id again; screen readers hear the same outcome.",
       "verifiedBy": []
     },
     {
@@ -5805,6 +5807,19 @@
       "id": "REQ-490",
       "label": "Keyboard focus rings",
       "summary": "The link and the remove button each show a focus ring when reached from the keyboard.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-491",
+      "label": "Copy icon on hover",
+      "summary": "Hovering or focusing the pill shows a copy icon over the end of the id, which fades out beneath it, so the pill keeps its width and leaves no empty space at rest.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-492",
+      "label": "Constant width",
+      "summary": "The pill is as wide in every state as its widest one, so the copy feedback never changes its width.",
+      "notes": "Every state is laid out at once, the inactive ones hidden. Feedback words are kept no longer than a short id (8 characters), so in English the pill is as wide as the id; a translation that can't fit keeps the width constant within its language.",
       "verifiedBy": []
     }
   ],
