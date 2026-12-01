@@ -2118,7 +2118,16 @@
         "requirements": [
           "REQ-446",
           "REQ-447",
-          "REQ-448"
+          "REQ-448",
+          "REQ-477",
+          "REQ-486",
+          "REQ-487",
+          "REQ-480",
+          "REQ-481",
+          "REQ-482",
+          "REQ-483",
+          "REQ-484",
+          "REQ-485"
         ]
       },
       "partOf": [
@@ -2126,7 +2135,10 @@
       ],
       "technologies": [
         "React",
-        "react-markdown"
+        "react-markdown",
+        "remark-gfm",
+        "remark-breaks",
+        "rehype-highlight"
       ],
       "sourceLocation": [
         "src/apps/editor/elements/MarkdownNotes/"
@@ -5429,8 +5441,8 @@
     {
       "id": "REQ-431",
       "label": "Style parameters",
-      "summary": "Each theme defines the same style parameters: colours, shadows, type, spacing, shapes, sizes, icons, layers and motion.",
-      "notes": "- **Surfaces:** `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`, `--color-surface-dim`, `--color-surface-inverse`, `--color-overlay`\n- **Text:** `--color-text`, `--color-text-secondary`, `--color-text-tertiary`, `--color-text-muted`, `--color-text-faint`, `--color-text-inverse`, `--color-text-on-accent`\n- **Lines:** `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-grid-dot`\n- **Interaction:** `--color-fill`, `--color-hover`, `--color-hover-strong`, `--color-hover-chip`, `--color-selected`, `--color-focus-ring`\n- **Accent:** `--color-accent`, `--color-accent-hover`, `--color-accent-text`, `--color-accent-border`, `--color-accent-glow`\n- **Status:** `--color-danger`, `--color-danger-hover`, `--color-danger-subtle`, `--color-warning`, `--color-warning-text`, `--color-warning-subtle`, `--color-warning-subtle-hover`, `--color-warning-border`\n- **Graph:** `--color-part-of`, `--color-part-of-border`, `--color-part-of-subtle`, `--color-relation`\n- **Elevation:** `--shadow-sm`, `--shadow-hover`, `--shadow-raised`, `--shadow-popover`, `--shadow-dialog`, `--shadow-node`, `--shadow-focus`, `--shadow-focus-edge`\n- **Type:** `--font-sans`, `--font-mono`, `--leading`\n- **Text sizes:** `--text-2xs`, `--text-xs`, `--text-sm`, `--text-md`, `--text-base`, `--text-lg`, `--text-xl`, `--text-2xl`\n- **Weights:** `--weight-regular`, `--weight-medium`, `--weight-semibold`, `--weight-bold`\n- **Spacing:** `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl`\n- **Radii:** `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-full`\n- **Sizes:** `--control-xs`, `--control-sm`, `--control-md`, `--row-height`, `--topbar-height`\n- **Icons:** `--icon-sm`, `--icon-md`, `--icon-lg`, `--icon-stroke`\n- **Layers:** `--layer-popover`, `--layer-overlay`, `--layer-menu`\n- **Motion:** `--duration-fast`, `--duration-base`",
+      "summary": "Each theme defines the same style parameters: colours, syntax colours, shadows, type, spacing, shapes, sizes, icons, layers and motion.",
+      "notes": "- **Surfaces:** `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`, `--color-surface-dim`, `--color-surface-inverse`, `--color-overlay`\n- **Text:** `--color-text`, `--color-text-secondary`, `--color-text-tertiary`, `--color-text-muted`, `--color-text-faint`, `--color-text-inverse`, `--color-text-on-accent`\n- **Lines:** `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-grid-dot`\n- **Interaction:** `--color-fill`, `--color-hover`, `--color-hover-strong`, `--color-hover-chip`, `--color-selected`, `--color-focus-ring`\n- **Accent:** `--color-accent`, `--color-accent-hover`, `--color-accent-text`, `--color-accent-border`, `--color-accent-glow`\n- **Status:** `--color-danger`, `--color-danger-hover`, `--color-danger-subtle`, `--color-warning`, `--color-warning-text`, `--color-warning-subtle`, `--color-warning-subtle-hover`, `--color-warning-border`\n- **Graph:** `--color-part-of`, `--color-part-of-border`, `--color-part-of-subtle`, `--color-relation`\n- **Syntax:** `--syntax-comment`, `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-function`, `--syntax-type`, `--syntax-deletion`\n- **Elevation:** `--shadow-sm`, `--shadow-hover`, `--shadow-raised`, `--shadow-popover`, `--shadow-dialog`, `--shadow-node`, `--shadow-focus`, `--shadow-focus-edge`\n- **Type:** `--font-sans`, `--font-mono`, `--leading`\n- **Text sizes:** `--text-2xs`, `--text-xs`, `--text-sm`, `--text-md`, `--text-base`, `--text-lg`, `--text-xl`, `--text-2xl`\n- **Weights:** `--weight-regular`, `--weight-medium`, `--weight-semibold`, `--weight-bold`\n- **Spacing:** `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl`\n- **Radii:** `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-full`\n- **Sizes:** `--control-xs`, `--control-sm`, `--control-md`, `--row-height`, `--topbar-height`\n- **Icons:** `--icon-sm`, `--icon-md`, `--icon-lg`, `--icon-stroke`\n- **Layers:** `--layer-popover`, `--layer-overlay`, `--layer-menu`\n- **Motion:** `--duration-fast`, `--duration-base`",
       "verifiedBy": []
     },
     {
@@ -5527,7 +5539,7 @@
     {
       "id": "REQ-447",
       "label": "Click to edit notes",
-      "summary": "Clicking the notes, except on a link in them, edits the raw markdown.",
+      "summary": "Clicking the notes, except on a task's box or a code block's copy button, edits the raw markdown.",
       "verifiedBy": []
     },
     {
@@ -5703,6 +5715,64 @@
       "id": "REQ-476",
       "label": "Menu default position",
       "summary": "When there is room, the list opens below the button, its right edge aligned with the button's, separated by a small gap.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-477",
+      "label": "Caret under the click",
+      "summary": "Clicking the rendered notes opens the editor with the caret on the clicked character; when that can't be found, or when opened from the keyboard, the caret goes to the end.",
+      "notes": "The click is matched to the markdown through each element's source offsets, so text spelled differently in the source (e.g. an entity) falls back to the end.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-480",
+      "label": "Line breaks kept",
+      "summary": "Every line break in the notes renders as one, in paragraphs and quotes alike.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-481",
+      "label": "Code blocks",
+      "summary": "Code blocks render as a single block that scrolls sideways when a line is too long, highlighted when they name a language.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-482",
+      "label": "Quotes",
+      "summary": "Quotes render with a left border, spaced like paragraphs.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-483",
+      "label": "List continuation",
+      "summary": "In the editor, Enter in a list item or quote starts the next one with the same marker, numbered one up and unticked; Enter on an empty item removes its marker.",
+      "notes": "Shift+Enter inserts a plain line break. The inserted marker stays in the browser's undo history.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-484",
+      "label": "Tab indents",
+      "summary": "In the editor, Tab indents the lines the selection touches by four spaces and Shift+Tab outdents them, instead of moving the focus out.",
+      "notes": "Four spaces nest a list item under any bullet or number. Leaving the editor from the keyboard takes Ctrl+Enter (commit) or Escape (drop).",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-485",
+      "label": "Code block header",
+      "summary": "A code block shows the language it names, if any, and a button copying its code, which briefly tells whether the copy worked.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-486",
+      "label": "Supported markdown",
+      "summary": "The notes render a defined subset of CommonMark and GitHub-flavoured markdown; everything else shows as the text it's written in, never as broken or unsafe output.",
+      "notes": "**Rendered:** paragraphs and line breaks, headings (`#` and underlined), bold, italic, strikethrough, inline code, fenced and indented code blocks (highlighted for the languages highlight.js ships as common), quotes, bullet, numbered and task lists, nested lists, horizontal rules, escapes and entities.\n\n**Shown as written:** links and images of every kind (inline, reference-style, bare URLs, file paths, link definitions), footnotes, tables, raw HTML.\n\n**Rendered as plain text, without their meaning:** GitHub alerts (`> [!NOTE]`, as a plain quote), math, Mermaid diagrams, emoji shortcodes, `==highlight==`, `~sub~`, `^sup^`, definition lists, frontmatter. Headings get no anchors.\n\nWhat's left out, and why, is tracked in todo.md.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-487",
+      "label": "Task boxes toggle",
+      "summary": "Clicking a task's box ticks or unticks it in the markdown, without opening the editor.",
       "verifiedBy": []
     }
   ],
