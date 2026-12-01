@@ -27,6 +27,7 @@ export {
     ChevronDown as SuggestionsIcon,
     ClipboardCheck as ReviewIcon,
     Code as SnippetIcon,
+    Copy as CopyIcon,
     Cpu as TechnologyIcon,
     Ellipsis as MenuIcon,
     FlaskConical as TestIcon,

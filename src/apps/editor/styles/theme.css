@@ -62,6 +62,15 @@
     --color-part-of-subtle: var(--violet-50);
     --color-relation: var(--zinc-600);
 
+    /* syntax highlighting in code blocks */
+    --syntax-comment: var(--zinc-500);
+    --syntax-keyword: var(--violet-600);
+    --syntax-string: var(--emerald-700);
+    --syntax-number: var(--amber-800);
+    --syntax-function: var(--indigo-700);
+    --syntax-type: var(--sky-700);
+    --syntax-deletion: var(--red-700);
+
     /* elevation */
     --shadow-sm: 0 1px 3px rgb(var(--black-rgb) / 0.05);
     --shadow-hover: 0 2px 8px rgb(var(--black-rgb) / 0.05);
