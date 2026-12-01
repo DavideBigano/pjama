@@ -1,0 +1,26 @@
+.pill {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 9ch;
+    height: var(--control-xs);
+    padding: 0 var(--space-xs);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-fill);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: copy;
+}
+
+.pill:hover {
+    background: var(--color-hover-strong);
+    color: var(--color-text);
+}
+
+.pill:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
