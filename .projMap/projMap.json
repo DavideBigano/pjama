@@ -2127,7 +2127,8 @@
           "REQ-482",
           "REQ-483",
           "REQ-484",
-          "REQ-485"
+          "REQ-485",
+          "REQ-488"
         ]
       },
       "partOf": [
@@ -5442,7 +5443,7 @@
       "id": "REQ-431",
       "label": "Style parameters",
       "summary": "Each theme defines the same style parameters: colours, syntax colours, shadows, type, spacing, shapes, sizes, icons, layers and motion.",
-      "notes": "- **Surfaces:** `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`, `--color-surface-dim`, `--color-surface-inverse`, `--color-overlay`\n- **Text:** `--color-text`, `--color-text-secondary`, `--color-text-tertiary`, `--color-text-muted`, `--color-text-faint`, `--color-text-inverse`, `--color-text-on-accent`\n- **Lines:** `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-grid-dot`\n- **Interaction:** `--color-fill`, `--color-hover`, `--color-hover-strong`, `--color-hover-chip`, `--color-selected`, `--color-focus-ring`\n- **Accent:** `--color-accent`, `--color-accent-hover`, `--color-accent-text`, `--color-accent-border`, `--color-accent-glow`\n- **Status:** `--color-danger`, `--color-danger-hover`, `--color-danger-subtle`, `--color-warning`, `--color-warning-text`, `--color-warning-subtle`, `--color-warning-subtle-hover`, `--color-warning-border`\n- **Graph:** `--color-part-of`, `--color-part-of-border`, `--color-part-of-subtle`, `--color-relation`\n- **Syntax:** `--syntax-comment`, `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-function`, `--syntax-type`, `--syntax-deletion`\n- **Elevation:** `--shadow-sm`, `--shadow-hover`, `--shadow-raised`, `--shadow-popover`, `--shadow-dialog`, `--shadow-node`, `--shadow-focus`, `--shadow-focus-edge`\n- **Type:** `--font-sans`, `--font-mono`, `--leading`\n- **Text sizes:** `--text-2xs`, `--text-xs`, `--text-sm`, `--text-md`, `--text-base`, `--text-lg`, `--text-xl`, `--text-2xl`\n- **Weights:** `--weight-regular`, `--weight-medium`, `--weight-semibold`, `--weight-bold`\n- **Spacing:** `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl`\n- **Radii:** `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-full`\n- **Sizes:** `--control-xs`, `--control-sm`, `--control-md`, `--row-height`, `--topbar-height`\n- **Icons:** `--icon-sm`, `--icon-md`, `--icon-lg`, `--icon-stroke`\n- **Layers:** `--layer-popover`, `--layer-overlay`, `--layer-menu`\n- **Motion:** `--duration-fast`, `--duration-base`",
+      "notes": "- **Surfaces:** `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`, `--color-surface-dim`, `--color-surface-inverse`, `--color-overlay`\n- **Text:** `--color-text`, `--color-text-secondary`, `--color-text-tertiary`, `--color-text-muted`, `--color-text-faint`, `--color-text-inverse`, `--color-text-on-accent`\n- **Lines:** `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-grid-dot`\n- **Interaction:** `--color-fill`, `--color-fill-code`, `--color-hover`, `--color-hover-strong`, `--color-hover-chip`, `--color-selected`, `--color-focus-ring`\n- **Accent:** `--color-accent`, `--color-accent-hover`, `--color-accent-text`, `--color-accent-border`, `--color-accent-glow`\n- **Status:** `--color-danger`, `--color-danger-hover`, `--color-danger-subtle`, `--color-warning`, `--color-warning-text`, `--color-warning-subtle`, `--color-warning-subtle-hover`, `--color-warning-border`\n- **Graph:** `--color-part-of`, `--color-part-of-border`, `--color-part-of-subtle`, `--color-relation`\n- **Syntax:** `--syntax-comment`, `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-function`, `--syntax-type`, `--syntax-deletion`\n- **Elevation:** `--shadow-sm`, `--shadow-hover`, `--shadow-raised`, `--shadow-popover`, `--shadow-dialog`, `--shadow-node`, `--shadow-focus`, `--shadow-focus-edge`\n- **Type:** `--font-sans`, `--font-mono`, `--leading`\n- **Text sizes:** `--text-2xs`, `--text-xs`, `--text-sm`, `--text-md`, `--text-base`, `--text-lg`, `--text-xl`, `--text-2xl`\n- **Weights:** `--weight-regular`, `--weight-medium`, `--weight-semibold`, `--weight-bold`\n- **Spacing:** `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl`\n- **Radii:** `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-full`\n- **Sizes:** `--control-xs`, `--control-sm`, `--control-md`, `--row-height`, `--topbar-height`\n- **Icons:** `--icon-sm`, `--icon-md`, `--icon-lg`, `--icon-stroke`\n- **Layers:** `--layer-popover`, `--layer-overlay`, `--layer-menu`\n- **Motion:** `--duration-fast`, `--duration-base`",
       "verifiedBy": []
     },
     {
@@ -5773,6 +5774,12 @@
       "id": "REQ-487",
       "label": "Task boxes toggle",
       "summary": "Clicking a task's box ticks or unticks it in the markdown, without opening the editor.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-488",
+      "label": "Code stands out on hover",
+      "summary": "Code blocks and inline code stay visibly darker than the notes around them, whether or not the notes are hovered.",
       "verifiedBy": []
     }
   ],
