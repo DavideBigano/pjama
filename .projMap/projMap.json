@@ -2014,12 +2014,16 @@
     {
       "id": "COM-120",
       "label": "Chip",
-      "summary": "A small read-only tag.",
+      "summary": "A small tag, optionally led by an icon, linking somewhere and removable.",
       "depth": "",
       "level": "low-level",
       "specs": {
         "requirements": [
-          "REQ-434"
+          "REQ-434",
+          "REQ-493",
+          "REQ-494",
+          "REQ-489",
+          "REQ-490"
         ]
       },
       "partOf": [
@@ -2044,8 +2048,7 @@
           "REQ-435",
           "REQ-436",
           "REQ-437",
-          "REQ-489",
-          "REQ-490"
+          "REQ-495"
         ]
       },
       "partOf": [
@@ -2981,13 +2984,28 @@
     },
     {
       "id": "REL-120",
-      "label": "The item chip shortens an unnamed item's id as the id pill does",
+      "label": "Shortens unnamed items' ids as the id pill does",
       "summary": "",
       "kind": "uses",
       "from": "COM-121",
       "to": "COM-129",
       "reliesOn": [
         "REQ-463"
+      ]
+    },
+    {
+      "id": "REL-121",
+      "label": "The item chip is a chip linking to the item's page",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-121",
+      "to": "COM-120",
+      "reliesOn": [
+        "REQ-434",
+        "REQ-493",
+        "REQ-494",
+        "REQ-489",
+        "REQ-490"
       ]
     }
   ],
@@ -5470,32 +5488,33 @@
     {
       "id": "REQ-433",
       "label": "Item kind icons",
-      "summary": "The icon set has one icon per kind of item in the map, and for the relationships people tell apart, with a shared link icon for pjama's other relationships and a generic item icon for every other type.",
+      "summary": "One icon per kind of item and per relationship people tell apart; a shared link icon for pjama's other relationships and a generic icon for any other type.",
       "notes": "`ComponentIcon`, `RequirementIcon`, `UseCaseIcon`, `InterfaceIcon`, `SnippetIcon`, `TypeIcon`, `MockupIcon`, `TechnologyIcon`, `ActorIcon`, `ResourceIcon`, `DecisionIcon`, `ReviewIcon`, `TestIcon`\n- **Relationships:** `ContainmentIcon` and `ImplementationIcon` (the same up-down arrows: specs pass down a hierarchy), `DependencyIcon` (left-right arrows: one component uses another), `DerivationIcon`, `EnforcedIcon`\n- **Other relationships** (`@pjama/<source>-to-<target>`): `RelationshipIcon`\n- **Anything else** (sub-items, other namespaces): `GenericItemIcon`",
       "verifiedBy": []
     },
     {
       "id": "REQ-434",
-      "label": "Tag content",
-      "summary": "Shows a short text, optionally led by an icon.",
+      "label": "Chip content",
+      "summary": "Shows a text label, optionally led by an icon. The caller can replace how the label is shown (e.g. with styled parts) while the label stays the chip's plain text.",
       "verifiedBy": []
     },
     {
       "id": "REQ-435",
       "label": "Item identity",
-      "summary": "Shows the item's type icon, or a generic item icon for a type without one, and its name. Without a name, it shows its type, without the namespace and in sentence case (`@pjama/use-case` reads `Use case`), followed by the short id the id pill shows.",
-      "verifiedBy": []
+      "summary": "Shows the item's type icon (or a generic one) and its name; without a name, its readable type and short id.",
+      "verifiedBy": [],
+      "notes": "The readable type drops the namespace and uses sentence case with spaces for hyphens: `@pjama/use-case` reads `Use case`. The short id is the one the id pill shows."
     },
     {
       "id": "REQ-436",
       "label": "Link to the item",
-      "summary": "Clicking the chip opens the item's page through a plain link.",
+      "summary": "Clicking the chip opens the item's page.",
       "verifiedBy": []
     },
     {
       "id": "REQ-437",
       "label": "Optional removal",
-      "summary": "Given a remove handler, the chip shows a remove button that reports the item.",
+      "summary": "Given a remove handler, the chip's remove button reports the item.",
       "verifiedBy": []
     },
     {
@@ -5800,7 +5819,7 @@
     {
       "id": "REQ-489",
       "label": "Long names truncate",
-      "summary": "A name too long for the space the chip has is cut short with an ellipsis, and shows in full on hover, so the chip never overflows its container.",
+      "summary": "A label too long for the space the chip has is cut short with an ellipsis, and shows in full on hover, so the chip never overflows its container.",
       "verifiedBy": []
     },
     {
@@ -5820,6 +5839,24 @@
       "label": "Constant width",
       "summary": "The pill is as wide in every state as its widest one, so the copy feedback never changes its width.",
       "notes": "Every state is laid out at once, the inactive ones hidden. Feedback words are kept no longer than a short id (8 characters), so in English the pill is as wide as the id; a translation that can't fit keeps the width constant within its language.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-493",
+      "label": "Optional link",
+      "summary": "Given an href, the whole chip but its remove button is a plain link, tinted on hover.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-494",
+      "label": "Optional removal",
+      "summary": "Given a remove handler, the chip shows a remove button named after its label, tinted as a danger on hover.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-495",
+      "label": "Short ids stay whole",
+      "summary": "An unnamed item's type label truncates before its short id, so unnamed items of the same type stay distinguishable; on hover the short id follows the link's colour, a step fainter.",
       "verifiedBy": []
     }
   ],
