@@ -1,77 +1,24 @@
-.chip {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    height: var(--control-xs);
-    border-radius: var(--radius-md);
-    background: var(--color-fill);
-    font-size: var(--text-sm);
-    white-space: nowrap;
-}
-
-.chip :global(.lucide) {
-    flex-shrink: 0;
-    width: var(--icon-sm);
-    height: var(--icon-sm);
-}
-
-.link {
-    display: inline-flex;
-    align-items: center;
+/* Only the type truncates, so the short id telling unnamed items apart stays whole */
+.unnamed {
+    display: flex;
+    align-items: baseline;
     gap: var(--space-2xs);
-    min-width: 0;
-    height: 100%;
-    padding: 0 var(--space-xs);
-    border-radius: inherit;
-    color: var(--color-text-secondary);
-    text-decoration: none;
 }
 
-.link:hover {
-    background: var(--color-selected);
-    color: var(--color-accent-text);
-}
-
-.link:focus-visible {
-    outline: none;
-    box-shadow: var(--shadow-focus);
-}
-
-.link:not(:last-child) {
-    padding-right: var(--space-3xs);
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.name {
+.type {
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .shortId {
+    flex-shrink: 0;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
 }
 
-.remove {
-    display: inline-flex;
-    align-items: center;
-    height: 100%;
-    padding: 0 var(--space-2xs);
-    border: 0;
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    background: none;
-    color: var(--color-text-muted);
-    cursor: pointer;
-}
-
-.remove:hover {
-    background: var(--color-danger-subtle);
-    color: var(--color-danger);
-}
-
-.remove:focus-visible {
-    outline: none;
-    box-shadow: var(--shadow-focus);
+/* Follows the link's hover colour, a step fainter than the type */
+:global(a):hover .shortId {
+    color: inherit;
+    opacity: 0.75;
 }

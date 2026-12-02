@@ -1,6 +1,7 @@
-import { getItemIcon, RemoveIcon } from '../../icons/icons';
+import { getItemIcon } from '../../icons/icons';
 import type { Item } from '../../model/types';
 import { getItemHref } from '../../routes/routes';
+import { Chip } from '../Chip/Chip';
 import { getShortId } from '../IdPill/IdPill';
 import styles from './ItemChip.module.css';
 
@@ -27,35 +28,22 @@ export function ItemChip<I extends Item & { name?: string }>({
     item,
     onRemove,
 }: ItemChipProps<I>) {
-    const ItemIcon = getItemIcon(item.type);
     const typeLabel = getTypeLabel(item.type);
     const shortId = getShortId(item.id);
-    const name = item.name || `${typeLabel} ${shortId}`;
 
     return (
-        <span className={styles.chip}>
-            <a className={styles.link} href={getItemHref(item.id)}>
-                <ItemIcon aria-hidden />
-                <span className={styles.name} title={name}>
-                    {item.name || (
-                        <>
-                            {typeLabel}{' '}
-                            <span className={styles.shortId}>{shortId}</span>
-                        </>
-                    )}
+        <Chip
+            label={item.name || `${typeLabel} ${shortId}`}
+            icon={getItemIcon(item.type)}
+            href={getItemHref(item.id)}
+            onRemove={onRemove && (() => onRemove(item))}
+        >
+            {item.name ? undefined : (
+                <span className={styles.unnamed}>
+                    <span className={styles.type}>{typeLabel}</span>
+                    <span className={styles.shortId}>{shortId}</span>
                 </span>
-            </a>
-            {onRemove && (
-                <button
-                    type="button"
-                    className={styles.remove}
-                    aria-label={`Remove ${name}`}
-                    title={`Remove ${name}`}
-                    onClick={() => onRemove(item)}
-                >
-                    <RemoveIcon aria-hidden />
-                </button>
             )}
-        </span>
+        </Chip>
     );
 }

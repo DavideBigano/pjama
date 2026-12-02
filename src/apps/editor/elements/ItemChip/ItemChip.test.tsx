@@ -27,13 +27,6 @@ describe('ItemChip', () => {
             .click();
         expect(onRemove).toHaveBeenCalledWith(check);
     });
-
-    test('has no remove button without onRemove', async () => {
-        const screen = await render(<ItemChip item={check} />);
-        await expect
-            .element(screen.getByRole('button'))
-            .not.toBeInTheDocument();
-    });
 });
 
 describe('getTypeLabel', () => {

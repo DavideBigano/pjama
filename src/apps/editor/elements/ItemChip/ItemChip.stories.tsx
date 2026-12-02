@@ -25,7 +25,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Removable: Story = { args: { onRemove: () => {} } };
+export const Removable: Story = {
+    args: { onRemove: () => {} },
+};
 
 export const Unnamed: Story = {
     args: {
