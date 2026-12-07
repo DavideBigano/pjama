@@ -27,3 +27,7 @@ export const Link: Story = { args: { icon: CategoryIcon, href: '#/' } };
 export const Removable: Story = {
     args: { icon: CategoryIcon, onRemove: () => {} },
 };
+
+export const Highlighted: Story = {
+    args: { icon: CategoryIcon, onRemove: () => {}, highlighted: true },
+};

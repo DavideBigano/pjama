@@ -69,3 +69,14 @@
     outline: none;
     box-shadow: var(--shadow-focus);
 }
+
+/* An accent ring and the selected fill */
+.highlighted {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    background: var(--color-selected);
+}
+
+.highlighted .content {
+    color: var(--color-accent-text);
+}

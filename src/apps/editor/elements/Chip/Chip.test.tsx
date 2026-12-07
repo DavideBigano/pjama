@@ -1,4 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Chip } from './Chip';
 
@@ -33,5 +34,31 @@ describe('Chip', () => {
         await expect
             .element(screen.getByRole('button'))
             .not.toBeInTheDocument();
+    });
+
+    test('is reached by Tab by default', async () => {
+        const screen = await render(
+            <Chip label="rejects empty names" href="#/items/1" />,
+        );
+        await userEvent.tab();
+        await expect.element(screen.getByRole('link')).toHaveFocus();
+    });
+
+    test('keeps its link and remove button out of the Tab order with tabIndex -1', async () => {
+        const screen = await render(
+            <>
+                <Chip
+                    label="rejects empty names"
+                    href="#/items/1"
+                    onRemove={() => {}}
+                    tabIndex={-1}
+                />
+                <button type="button">after</button>
+            </>,
+        );
+        await userEvent.tab();
+        await expect
+            .element(screen.getByRole('button', { name: 'after' }))
+            .toHaveFocus();
     });
 });
