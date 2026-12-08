@@ -29,6 +29,9 @@
 - verified specs visible from the spec card
 - copy/paste/duplication spec options
 - movable spec cards
+- spec card categories: make the category a single-entry chip list, or have the text field suggest through the `Selector`, so it looks like the card's other fields (e.g. Enforced by)
+- spec card notes: drop them and make the description work like them, or style them as a field; they're the only card field shown under a heading
+- spec card closing: there's little bare space left to click to close an open card, and the card should show more clearly how to close it
 
 - [ ] Make the files written by the editor compatible with formatters like biome, prettier and eslint- [ ] **Replace Floating UI in the editor's `Menu` with CSS anchor positioning.** Once anchor positioning is supported across major browsers, render the menu with the Popover API and position it with `position-anchor` and `position-try-fallbacks: flip-inline, flip-block`, then drop the `@floating-ui/react` dependency.
 - [ ] **Markdown the editor's notes don't support yet.** `MarkdownNotes` shows these as the text they're written in, or renders them as plain text:
