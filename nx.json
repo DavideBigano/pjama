@@ -19,5 +19,6 @@
             "inputs": ["default", "sharedGlobals"],
             "outputs": ["{projectRoot}/dist"]
         }
-    }
+    },
+    "analytics": true
 }
