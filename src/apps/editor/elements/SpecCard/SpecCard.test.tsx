@@ -126,6 +126,54 @@ describe('SpecCard', () => {
         expect(onOpenChange).not.toHaveBeenCalled();
     });
 
+    test("doesn't toggle when a chip list is opened", async () => {
+        const onOpenChange = vi.fn();
+        const screen = await render(
+            <SpecCard
+                spec={requirement}
+                checks={[]}
+                origins={[]}
+                categories={[]}
+                search={() => []}
+                onLink={() => {}}
+                onCreate={() => {}}
+                onUnlink={() => {}}
+                open
+                onOpenChange={onOpenChange}
+                onChange={() => {}}
+                menuItems={[]}
+            />,
+        );
+        await screen.getByText('Nothing yet').click();
+        expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    test("doesn't toggle when an option of a chip list is picked", async () => {
+        const onOpenChange = vi.fn();
+        const screen = await render(
+            <SpecCard
+                spec={requirement}
+                checks={[]}
+                origins={[]}
+                categories={[]}
+                search={searchChecks}
+                onLink={() => {}}
+                onCreate={() => {}}
+                onUnlink={() => {}}
+                open
+                onOpenChange={onOpenChange}
+                onChange={() => {}}
+                menuItems={[]}
+            />,
+        );
+        await screen.getByText('Nothing yet').click();
+        // Forced: without the styles, the next field overlaps the options
+        await screen
+            .getByRole('option', { name: /trims surrounding spaces/ })
+            .click({ force: true });
+        expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
     test('reports the whole spec with the edited field', async () => {
         const onChange = vi.fn();
         const screen = await render(

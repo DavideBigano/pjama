@@ -67,7 +67,9 @@ export interface SpecCardProps<S extends SpecBase> {
 }
 
 /** Clicks on these don't open or close the card. */
-const CONTROLS = 'a, button, input, textarea, [role="button"], [role="menu"]';
+// A field's value counts as a whole: lists open, and pop over options, on clicks anywhere in it
+const CONTROLS =
+    'a, button, input, textarea, dd, [role="button"], [role="menu"]';
 
 /**
  * A spec as a card: closed, it sums the spec up by name, description and tags,
