@@ -121,7 +121,7 @@ export function SpecCard<S extends SpecBase>({
                     label="Category"
                     value={spec.category ?? ''}
                     onChange={(category) => onChange({ ...spec, category })}
-                    placeholder="Provide a category"
+                    placeholder="Add a category"
                     suggestions={categories}
                 />
             ),
@@ -131,7 +131,7 @@ export function SpecCard<S extends SpecBase>({
             content: (
                 <ItemChipList
                     items={checks}
-                    emptyText="Nothing yet"
+                    emptyText="Add checks"
                     placeholder="Search checks…"
                     {...getListCallbacks('@pjama/enforcement')}
                 />
@@ -142,6 +142,7 @@ export function SpecCard<S extends SpecBase>({
             content: (
                 <ItemChipList
                     items={origins}
+                    emptyText="Add origins"
                     placeholder="Search origins…"
                     {...getListCallbacks('@pjama/derivation')}
                 />
@@ -170,7 +171,7 @@ export function SpecCard<S extends SpecBase>({
                                 onChange({ ...spec, name: value })
                             }
                             label="Name"
-                            placeholder="Name"
+                            placeholder="Add a name"
                         />
                     </div>
                 ) : (
@@ -196,7 +197,7 @@ export function SpecCard<S extends SpecBase>({
                             onChange({ ...spec, description: value })
                         }
                         label="Description"
-                        placeholder="Description"
+                        placeholder="Add a description"
                         multiline
                     />
                     <h4 className={styles.heading}>Notes</h4>
@@ -205,6 +206,7 @@ export function SpecCard<S extends SpecBase>({
                         onChange={(value) =>
                             onChange({ ...spec, notes: value })
                         }
+                        placeholder="Add notes"
                     />
                     {fields.length > 0 && <FieldGroup fields={fields} />}
                     <FieldGroup fields={linkFields} />

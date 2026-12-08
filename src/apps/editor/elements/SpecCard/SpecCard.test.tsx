@@ -144,7 +144,7 @@ describe('SpecCard', () => {
                 menuItems={[]}
             />,
         );
-        await screen.getByText('Nothing yet').click();
+        await screen.getByText('Add checks').click();
         expect(onOpenChange).not.toHaveBeenCalled();
     });
 
@@ -166,7 +166,7 @@ describe('SpecCard', () => {
                 menuItems={[]}
             />,
         );
-        await screen.getByText('Nothing yet').click();
+        await screen.getByText('Add checks').click();
         // Forced: without the styles, the next field overlaps the options
         await screen
             .getByRole('option', { name: /trims surrounding spaces/ })
@@ -268,7 +268,7 @@ describe('SpecCard', () => {
                 menuItems={[]}
             />,
         );
-        await screen.getByText('Nothing yet').click();
+        await screen.getByText('Add checks').click();
         await userEvent.keyboard('trims{Enter}');
         expect(onLink).toHaveBeenCalledWith('@pjama/enforcement', found.id);
     });
@@ -291,7 +291,7 @@ describe('SpecCard', () => {
                 menuItems={[]}
             />,
         );
-        await screen.getByText('None').click();
+        await screen.getByText('Add origins').click();
         await userEvent.keyboard('trims{Enter}');
         expect(onLink).toHaveBeenCalledWith('@pjama/derivation', found.id);
     });
@@ -364,7 +364,7 @@ describe('SpecCard', () => {
                 menuItems={[]}
             />,
         );
-        await screen.getByText('Nothing yet').click();
+        await screen.getByText('Add checks').click();
         await userEvent.keyboard('loads a map{Enter}');
         expect(onCreate).toHaveBeenCalledWith(
             '@pjama/enforcement',
