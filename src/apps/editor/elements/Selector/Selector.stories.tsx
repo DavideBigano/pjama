@@ -128,6 +128,4 @@ export const AccentOption: Story = {
     },
 };
 
-export const WithHint: Story = { args: { hint: 'Esc to close' } };
-
-export const Empty: Story = { args: { groups: [], hint: 'Esc to close' } };
+export const Empty: Story = { args: { groups: [] } };

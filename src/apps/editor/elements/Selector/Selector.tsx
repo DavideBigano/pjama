@@ -31,8 +31,6 @@ export interface SelectorProps {
     forInput: RefObject<HTMLInputElement | null>;
     /** Shown when there is no option. */
     emptyText: string;
-    /** Shown in a bar under the options, e.g. a keyboard tip. */
-    hint?: string;
 }
 
 /**
@@ -41,13 +39,7 @@ export interface SelectorProps {
  * ↑ and ↓ in the field, or the mouse moving over an option, make another one
  * active, and Enter in the field selects it.
  */
-export function Selector({
-    id,
-    groups,
-    forInput,
-    emptyText,
-    hint,
-}: SelectorProps) {
+export function Selector({ id, groups, forInput, emptyText }: SelectorProps) {
     const options = groups.flatMap((group) => group.options);
     // The active index holds for the options it was set among, then restarts at the first
     const optionKeys = options.map((option) => option.key).join('\n');
@@ -156,7 +148,7 @@ export function Selector({
             ) : (
                 <div className={styles.empty}>{emptyText}</div>
             )}
-            {hint && <div className={styles.hint}>{hint}</div>}
+            <div className={styles.hint}>Esc to close</div>
         </div>
     );
 }

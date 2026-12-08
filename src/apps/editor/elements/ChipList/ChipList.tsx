@@ -325,7 +325,6 @@ export function ChipList({
                                 ? 'Nothing found'
                                 : 'Nothing left to add'
                         }
-                        hint="Esc to close"
                     />
                 </div>
             )}
