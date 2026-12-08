@@ -2023,7 +2023,9 @@
           "REQ-493",
           "REQ-494",
           "REQ-489",
-          "REQ-490"
+          "REQ-490",
+          "REQ-504",
+          "REQ-506"
         ]
       },
       "partOf": [
@@ -2039,8 +2041,8 @@
     },
     {
       "id": "COM-121",
-      "label": "Item chip",
-      "summary": "An item shown by its type icon and name, linking to its page.",
+      "label": "Item chip list",
+      "summary": "A chip list of items, each linking to its page, searching for the items to add.",
       "depth": "",
       "level": "low-level",
       "specs": {
@@ -2058,7 +2060,7 @@
         "React"
       ],
       "sourceLocation": [
-        "src/apps/editor/elements/ItemChip/"
+        "src/apps/editor/elements/ItemChipList/"
       ],
       "folder": "FOL-002"
     },
@@ -2181,15 +2183,22 @@
     },
     {
       "id": "COM-126",
-      "label": "Editable list",
-      "summary": "A list of entries edited in place.",
+      "label": "Chip list",
+      "summary": "A list of chips edited in place, searching for the ones to add.",
       "depth": "",
       "level": "low-level",
       "specs": {
         "requirements": [
           "REQ-451",
           "REQ-452",
-          "REQ-453"
+          "REQ-496",
+          "REQ-508",
+          "REQ-497",
+          "REQ-498",
+          "REQ-499",
+          "REQ-500",
+          "REQ-453",
+          "REQ-507"
         ]
       },
       "partOf": [
@@ -2199,14 +2208,14 @@
         "React"
       ],
       "sourceLocation": [
-        "src/apps/editor/elements/EditableList/"
+        "src/apps/editor/elements/ChipList/"
       ],
       "folder": "FOL-002"
     },
     {
       "id": "COM-127",
       "label": "Spec card",
-      "summary": "A spec as a card, closed to sum it up or open to edit it.",
+      "summary": "A spec as a card, closed to sum it up or open to edit it, with its category and the checks and specs it links to.",
       "depth": "",
       "level": "low-level",
       "specs": {
@@ -2216,7 +2225,10 @@
           "REQ-456",
           "REQ-457",
           "REQ-458",
-          "REQ-466"
+          "REQ-466",
+          "REQ-459",
+          "REQ-460",
+          "REQ-461"
         ]
       },
       "partOf": [
@@ -2233,14 +2245,11 @@
     {
       "id": "COM-128",
       "label": "Requirement card",
-      "summary": "A requirement of the component page, as a card taking the requirement, its enforcements and its derivations.",
+      "summary": "A requirement of the component page, as a spec card whose menu deletes it.",
       "depth": "",
       "level": "low-level",
       "specs": {
         "requirements": [
-          "REQ-459",
-          "REQ-460",
-          "REQ-461",
           "REQ-462"
         ]
       },
@@ -2278,6 +2287,31 @@
       ],
       "sourceLocation": [
         "src/apps/editor/elements/IdPill/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-130",
+      "label": "Selector",
+      "summary": "The options of a search, as a listbox driven by the field searching.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-501",
+          "REQ-502",
+          "REQ-503",
+          "REQ-505"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/Selector/"
       ],
       "folder": "FOL-002"
     }
@@ -2966,7 +3000,10 @@
         "REQ-456",
         "REQ-457",
         "REQ-458",
-        "REQ-466"
+        "REQ-466",
+        "REQ-459",
+        "REQ-460",
+        "REQ-461"
       ]
     },
     {
@@ -2995,17 +3032,65 @@
     },
     {
       "id": "REL-121",
-      "label": "The item chip is a chip linking to the item's page",
+      "label": "The item chip list is a chip list of items",
       "summary": "",
       "kind": "uses",
       "from": "COM-121",
+      "to": "COM-126",
+      "reliesOn": [
+        "REQ-451",
+        "REQ-452",
+        "REQ-496",
+        "REQ-497",
+        "REQ-498",
+        "REQ-499",
+        "REQ-500",
+        "REQ-453",
+        "REQ-507"
+      ]
+    },
+    {
+      "id": "REL-122",
+      "label": "Lists its search's options in the selector",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-126",
+      "to": "COM-130",
+      "reliesOn": [
+        "REQ-501",
+        "REQ-502",
+        "REQ-503",
+        "REQ-505"
+      ]
+    },
+    {
+      "id": "REL-123",
+      "label": "Shows its entries as chips",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-126",
       "to": "COM-120",
       "reliesOn": [
         "REQ-434",
         "REQ-493",
         "REQ-494",
         "REQ-489",
-        "REQ-490"
+        "REQ-504",
+        "REQ-506"
+      ]
+    },
+    {
+      "id": "REL-125",
+      "label": "Lists checks and origins in item chip lists",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-127",
+      "to": "COM-121",
+      "reliesOn": [
+        "REQ-435",
+        "REQ-436",
+        "REQ-437",
+        "REQ-495"
       ]
     }
   ],
@@ -5501,20 +5586,20 @@
     {
       "id": "REQ-435",
       "label": "Item identity",
-      "summary": "Shows the item's type icon (or a generic one) and its name; without a name, its readable type and short id.",
+      "summary": "Each chip shows the item's type icon (or a generic one) and its name; without a name, its readable type and short id.",
       "verifiedBy": [],
       "notes": "The readable type drops the namespace and uses sentence case with spaces for hyphens: `@pjama/use-case` reads `Use case`. The short id is the one the id pill shows."
     },
     {
       "id": "REQ-436",
       "label": "Link to the item",
-      "summary": "Clicking the chip opens the item's page.",
+      "summary": "Clicking an item's chip while the list is idle opens the item's page.",
       "verifiedBy": []
     },
     {
       "id": "REQ-437",
-      "label": "Optional removal",
-      "summary": "Given a remove handler, the chip's remove button reports the item.",
+      "label": "Searching items",
+      "summary": "The search returns items, offered with their type icon, their name (or type when unnamed) and short id; adding and removing report the item's id.",
       "verifiedBy": []
     },
     {
@@ -5598,13 +5683,13 @@
     {
       "id": "REQ-451",
       "label": "Edit mode",
-      "summary": "Clicking or focusing the list enters edit mode, which reveals adding and removing entries; clicking elsewhere leaves it.",
+      "summary": "Clicking the list, or Enter while it has focus, enters edit mode; Escape, clicking or moving focus elsewhere leaves it.",
       "verifiedBy": []
     },
     {
       "id": "REQ-452",
-      "label": "Add anchor",
-      "summary": "Adding reports the add button, so a picker can open next to it.",
+      "label": "Searching to add",
+      "summary": "While editing, typing after the entries searches the options, listed under the list box; picking one adds it at the end.",
       "verifiedBy": []
     },
     {
@@ -5616,13 +5701,13 @@
     {
       "id": "REQ-454",
       "label": "Closed card",
-      "summary": "Closed, the card shows the spec's name, its description clamped to two lines and the tags it is given.",
+      "summary": "Closed, the card shows the spec's name, its description clamped to two lines, and its tags: its own first, then those it is given.",
       "verifiedBy": []
     },
     {
       "id": "REQ-455",
       "label": "Open card",
-      "summary": "Open, the card edits the spec's name, description and notes, followed by the fields it is given.",
+      "summary": "Open, the card edits the spec's name, description and notes, then shows the fields it is given and its own last, each group set apart by a rule.",
       "verifiedBy": []
     },
     {
@@ -5640,25 +5725,25 @@
     {
       "id": "REQ-458",
       "label": "Card actions",
-      "summary": "An actions menu, shown on hover, focus or while open, holds the actions it is given.",
+      "summary": "An always visible actions menu holds the actions it is given.",
       "verifiedBy": []
     },
     {
       "id": "REQ-459",
-      "label": "Requirement tags",
-      "summary": "Closed, the card tags the requirement's category and how many checks enforce it, or that none does.",
+      "label": "Spec tags",
+      "summary": "Closed, the card tags the spec's category and how many checks enforce it, or that none does.",
       "verifiedBy": []
     },
     {
       "id": "REQ-460",
-      "label": "Requirement fields",
-      "summary": "Open, the card edits the category, proposing the map's categories, and lists the checks enforcing the requirement and the specs it derives from.",
+      "label": "Category and links",
+      "summary": "Open, the card edits the category, proposing the map's categories, and lists the checks enforcing the spec and the specs it derives from.",
       "verifiedBy": []
     },
     {
       "id": "REQ-461",
       "label": "Linking checks and origins",
-      "summary": "Adding to the enforcements or derivations asks the page to link one, next to the add button; removing an entry asks to unlink its relationship.",
+      "summary": "The checks and origins lists search through the page, which links the picked check or origin, or creates and links one named after the search; removing one asks to unlink it by id.",
       "verifiedBy": []
     },
     {
@@ -5857,6 +5942,84 @@
       "id": "REQ-495",
       "label": "Short ids stay whole",
       "summary": "An unnamed item's type label truncates before its short id, so unnamed items of the same type stay distinguishable; on hover the short id follows the link's colour, a step fainter.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-496",
+      "label": "Highlighting entries",
+      "summary": "Left or Backspace at the start of the search highlights the last entry, as does clicking an entry; Left and Right move it; Backspace or Delete remove it and highlight the one before or after.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-497",
+      "label": "Added options hidden",
+      "summary": "Options whose key is already in the list are not offered.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-498",
+      "label": "Creating entries",
+      "summary": "When the caller allows it, the searched text is offered for creation after the options, unless empty or the label, whatever its case, of an option found, even one in the list.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-499",
+      "label": "Closing on select",
+      "summary": "A parameter chooses whether edit mode ends after a pick or stays for picking more.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-500",
+      "label": "Entries as chips",
+      "summary": "Entries are chips built from the content the caller gives (label, icon, link), so item chips and plain text chips both fit; the list wires their removal and highlight itself.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-501",
+      "label": "Grouped options",
+      "summary": "Options are listed in the groups the caller gives, under their labels when given.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-502",
+      "label": "Set-apart options",
+      "summary": "An option can replace how its label is shown and take an accent tone, setting it apart from the options found, e.g. an offer to create.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-503",
+      "label": "Driven by the field",
+      "summary": "Up and Down in the field searching move the active option, as does the mouse moving over one, and Enter selects it. It restarts at the first when the options change; clicks keep focus in the field.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-504",
+      "label": "Out of the Tab order",
+      "summary": "A chip can keep its link and remove button out of the Tab order, for lists moving through their entries otherwise.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-505",
+      "label": "Hint bar",
+      "summary": "A bar under the options always tells that Esc closes them.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-506",
+      "label": "Highlighted",
+      "summary": "A chip can be shown highlighted, with an accent ring and the selected fill, e.g. as the current chip of a list keeping the focus elsewhere.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-507",
+      "label": "Tab order",
+      "summary": "While idle, Tab reaches each chip; while editing, the chips leave the Tab order, so Tab and Shift+Tab move past the whole list and end edit mode.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-508",
+      "label": "Options shown from the field",
+      "summary": "The options show while the caret is in the search field and hide while an entry is highlighted; typing, Up, Down, Enter, or Right past the last entry bring them back.",
       "verifiedBy": []
     }
   ],
