@@ -1,0 +1,81 @@
+/* Holds the list and, while editing, the selector under it */
+.root {
+    position: relative;
+}
+
+.list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: calc(var(--control-xs) + 2 * var(--space-3xs) + 2px);
+    margin: 0 calc(-1 * var(--space-xs));
+    padding: var(--space-3xs) var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.list:hover {
+    background: var(--color-hover);
+}
+
+.editing,
+.editing:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-focus);
+    cursor: default;
+}
+
+.empty {
+    color: var(--color-text-faint);
+    font-size: var(--text-md);
+}
+
+.list:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.entry {
+    display: inline-flex;
+    max-width: 100%;
+}
+
+/* The search field: it fills the rest of the row after the entries */
+.field {
+    flex: 1 0 80px;
+    min-width: 80px;
+    height: var(--control-xs);
+    padding: 0 var(--space-3xs);
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+}
+
+.field::placeholder {
+    color: var(--color-text-faint);
+}
+
+/* Hides the text cursor while an entry is highlighted */
+.away {
+    caret-color: transparent;
+}
+
+/* The searched text in the offer to create it */
+.searched {
+    font-weight: 600;
+}
+
+/* Under the list box at its full width, so it keeps still while entries are added */
+.popover {
+    position: absolute;
+    top: calc(100% + var(--space-xs));
+    right: calc(-1 * var(--space-xs));
+    left: calc(-1 * var(--space-xs));
+    z-index: var(--layer-popover);
+}
