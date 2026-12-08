@@ -1,7 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { useRef } from 'react';
+import { fn, userEvent } from 'storybook/test';
 import { AddIcon, CategoryIcon, ReviewIcon, TestIcon } from '../../icons/icons';
-import { Selector, type SelectorGroup } from './Selector';
+import { Selector, type SelectorGroup, type SelectorProps } from './Selector';
+
+/** The selector under the field searching it, which drives it from the keyboard. */
+function SearchedSelector(props: Omit<SelectorProps, 'forInput'>) {
+    const field = useRef<HTMLInputElement>(null);
+    return (
+        <>
+            <input
+                ref={field}
+                aria-label="Search"
+                placeholder="Search…"
+                style={{ width: '100%', marginBottom: 6 }}
+            />
+            <Selector {...props} forInput={field} />
+        </>
+    );
+}
 
 const checks: SelectorGroup[] = [
     {
@@ -38,12 +55,10 @@ const checks: SelectorGroup[] = [
 ];
 
 const meta = {
-    component: Selector,
+    component: SearchedSelector,
     args: {
         id: 'selector',
         groups: checks,
-        activeIndex: 0,
-        onActivate: fn(),
         emptyText: 'Nothing found',
     },
     decorators: [
@@ -53,7 +68,7 @@ const meta = {
             </div>
         ),
     ],
-} satisfies Meta<typeof Selector>;
+} satisfies Meta<typeof SearchedSelector>;
 
 export default meta;
 
@@ -78,7 +93,12 @@ export const Ungrouped: Story = {
     },
 };
 
-export const ActiveFurtherDown: Story = { args: { activeIndex: 2 } };
+export const ActiveFurtherDown: Story = {
+    play: async () => {
+        await userEvent.tab();
+        await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    },
+};
 
 export const AccentOption: Story = {
     args: {
@@ -101,7 +121,10 @@ export const AccentOption: Story = {
                 ],
             },
         ],
-        activeIndex: 3,
+    },
+    play: async () => {
+        await userEvent.tab();
+        await userEvent.keyboard('{ArrowUp}');
     },
 };
 

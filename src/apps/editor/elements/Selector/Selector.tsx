@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, type RefObject, useEffect, useState } from 'react';
 import type { Icon } from '../../icons/icons';
 import styles from './Selector.module.css';
 
@@ -22,30 +22,81 @@ export interface SelectorGroup<Option = SelectorOption> {
     options: Option[];
 }
 
-interface SelectorProps {
+export interface SelectorProps {
     /** Ids the listbox and, suffixed with their index, its options. */
     id: string;
     /** The options to list, grouped. */
     groups: SelectorGroup[];
-    /** The index, among all the options, of the one the keyboard is on. */
-    activeIndex: number;
-    /** Called with the index of the option the mouse moves over, to make it the active one. */
-    onActivate: (index: number) => void;
+    /** The field searching, needed to set its aria-activedescendant. */
+    forInput: RefObject<HTMLInputElement | null>;
     /** Shown when there is no option. */
     emptyText: string;
     /** Shown in a bar under the options, e.g. a keyboard tip. */
     hint?: string;
 }
 
-/** The options of a search, grouped, as a listbox driven by the field searching. */
+/**
+ * The options of a search, grouped, as a listbox driven by the field searching.
+ * One option is active at a time, the first one whenever the options change:
+ * ↑ and ↓ in the field, or the mouse moving over an option, make another one
+ * active, and Enter in the field selects it.
+ */
 export function Selector({
     id,
     groups,
-    activeIndex,
-    onActivate,
+    forInput,
     emptyText,
     hint,
 }: SelectorProps) {
+    const options = groups.flatMap((group) => group.options);
+    // The active index holds for the options it was set among, then restarts at the first
+    const optionKeys = options.map((option) => option.key).join('\n');
+    const [active, setActive] = useState({ optionKeys, index: 0 });
+    const activeIndex = active.optionKeys === optionKeys ? active.index : 0;
+    const activeId = options.length ? `${id}-${activeIndex}` : undefined;
+
+    const activate = (index: number) => {
+        if (index !== activeIndex) {
+            setActive({ optionKeys, index });
+        }
+    };
+
+    // Re-attached on each render, so that it acts on the current options
+    useEffect(() => {
+        const input = forInput.current;
+        const onKeyDown = (event: KeyboardEvent) => {
+            const count = options.length;
+            if (!count) {
+                return;
+            }
+            switch (event.key) {
+                case 'ArrowDown':
+                    activate((activeIndex + 1) % count);
+                    break;
+                case 'ArrowUp':
+                    activate((activeIndex - 1 + count) % count);
+                    break;
+                case 'Enter':
+                    options[activeIndex].onSelect();
+                    break;
+                default:
+                    return;
+            }
+            event.preventDefault();
+        };
+        input?.addEventListener('keydown', onKeyDown);
+        return () => input?.removeEventListener('keydown', onKeyDown);
+    });
+
+    useEffect(() => {
+        const input = forInput.current;
+        if (!input || !activeId) {
+            return;
+        }
+        input.setAttribute('aria-activedescendant', activeId);
+        return () => input.removeAttribute('aria-activedescendant');
+    }, [forInput, activeId]);
+
     let index = 0;
     const renderOption = (option: SelectorOption) => {
         const optionIndex = index++;
@@ -60,7 +111,7 @@ export function Selector({
                 className={`${styles.option} ${option.tone === 'accent' ? styles.accent : ''}`}
                 onClick={option.onSelect}
                 // Movement rather than entering, so options scrolling under a still mouse don't take over
-                onMouseMove={() => onActivate(optionIndex)}
+                onMouseMove={() => activate(optionIndex)}
             >
                 {option.icon && <option.icon aria-hidden />}
                 <span className={styles.label}>
@@ -79,12 +130,12 @@ export function Selector({
             className={styles.selector}
             onMouseDown={(event) => event.preventDefault()}
         >
-            {groups.some((group) => group.options.length) ? (
+            {options.length ? (
                 <div id={id} role="listbox" className={styles.options}>
                     {groups.flatMap((group, groupIndex) => {
-                        const options = group.options.map(renderOption);
+                        const groupOptions = group.options.map(renderOption);
                         if (!group.label) {
-                            return options;
+                            return groupOptions;
                         }
                         const labelId = `${id}-group-${groupIndex}`;
                         return (
@@ -97,7 +148,7 @@ export function Selector({
                                 <div id={labelId} className={styles.groupLabel}>
                                     {group.label}
                                 </div>
-                                {options}
+                                {groupOptions}
                             </div>
                         );
                     })}

@@ -52,8 +52,9 @@ interface ChipListProps {
 /**
  * A list of chips. Clicking it, or Enter while it has focus, enters edit mode:
  * typing after the chips searches the options to add, listed below the list.
- * The left and right arrows highlight the chips in turn, and Backspace or
- * Delete remove the highlighted one. Escape, or leaving the list, ends edit mode.
+ * The left and right arrows highlight the chips in turn, hiding the options,
+ * and Backspace or Delete remove the highlighted one. Escape, or leaving the
+ * list, ends edit mode.
  */
 export function ChipList({
     entries,
@@ -71,10 +72,9 @@ export function ChipList({
         null,
     );
     const [query, setQuery] = useState('');
-    const [activeIndex, setActiveIndex] = useState(0);
     const root = useRef<HTMLDivElement>(null);
     const list = useRef<HTMLDivElement>(null);
-    const field = useRef<HTMLInputElement>(null);
+    const inputField = useRef<HTMLInputElement>(null);
     const selectorId = useId();
 
     const highlighted =
@@ -121,12 +121,10 @@ export function ChipList({
             ],
         });
     }
-    const options = groups.flatMap((group) => group.options);
-    const active = Math.min(activeIndex, options.length - 1);
 
     useEffect(() => {
         if (editing) {
-            field.current?.focus();
+            inputField.current?.focus();
         }
     }, [editing]);
 
@@ -146,7 +144,6 @@ export function ChipList({
 
     const changeQuery = (text: string) => {
         setQuery(text);
-        setActiveIndex(0);
         setHighlightedIndex(null);
     };
 
@@ -200,6 +197,7 @@ export function ChipList({
             case 'Delete':
                 remove(index, index < last ? index : null);
                 break;
+            // Back to the field, showing the selector again
             case 'ArrowDown':
             case 'ArrowUp':
             case 'Enter':
@@ -219,28 +217,10 @@ export function ChipList({
             onEntryKeyDown(event, highlighted);
             return;
         }
+        // The selector handles ↑, ↓ and Enter
         const { selectionStart, selectionEnd } = event.currentTarget;
         const atStart = selectionStart === 0 && selectionEnd === 0;
-        const count = options.length;
         switch (event.key) {
-            case 'ArrowDown':
-                if (!count) {
-                    return;
-                }
-                setActiveIndex((active + 1) % count);
-                break;
-            case 'ArrowUp':
-                if (!count) {
-                    return;
-                }
-                setActiveIndex((active - 1 + count) % count);
-                break;
-            case 'Enter':
-                if (!count) {
-                    return;
-                }
-                options[active].onSelect();
-                break;
             case 'Escape':
                 leave();
                 break;
@@ -259,7 +239,7 @@ export function ChipList({
 
     // Keeps the focus in the search field while editing
     const keepFieldFocused = (event: MouseEvent) => {
-        if (editing && event.target !== field.current) {
+        if (editing && event.target !== inputField.current) {
             event.preventDefault();
         }
     };
@@ -270,7 +250,7 @@ export function ChipList({
             return;
         }
         const target = event.target as HTMLElement;
-        if (target.closest('button') || target === field.current) {
+        if (target.closest('button') || target === inputField.current) {
             return;
         }
         // Clicking an entry highlights it rather than following its link
@@ -319,18 +299,13 @@ export function ChipList({
                 )}
                 {editing && (
                     <input
-                        ref={field}
+                        ref={inputField}
                         className={`${styles.field} ${highlighted !== null ? styles.away : ''}`}
                         role="combobox"
                         aria-label={placeholder}
-                        aria-expanded
+                        aria-expanded={highlighted === null}
                         aria-controls={selectorId}
                         aria-autocomplete="list"
-                        aria-activedescendant={
-                            options.length && highlighted === null
-                                ? `${selectorId}-${active}`
-                                : undefined
-                        }
                         placeholder={entries.length ? undefined : placeholder}
                         value={query}
                         onChange={(event) => changeQuery(event.target.value)}
@@ -338,19 +313,15 @@ export function ChipList({
                     />
                 )}
             </div>
-            {editing && (
+            {/* The selector shows while the caret is in the field, and hides while an entry is highlighted */}
+            {editing && highlighted === null && (
                 <div className={styles.popover}>
                     <Selector
                         id={selectorId}
                         groups={groups}
-                        // No option is active while an entry is highlighted: Enter acts on neither
-                        activeIndex={highlighted === null ? active : -1}
-                        onActivate={(index) => {
-                            setHighlightedIndex(null);
-                            setActiveIndex(index);
-                        }}
+                        forInput={inputField}
                         emptyText={
-                            query.trim()
+                            trimmedQuery
                                 ? 'Nothing found'
                                 : 'Nothing left to add'
                         }

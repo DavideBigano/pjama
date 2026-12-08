@@ -155,6 +155,22 @@ describe('ChipList', () => {
         expect(onRemove).not.toHaveBeenCalled();
     });
 
+    test('adds the first option on Enter after ArrowDown leaves a highlighted entry', async () => {
+        const onAdd = vi.fn();
+        const screen = await render(
+            <ChipList
+                entries={toEntries('performance')}
+                placeholder="Search tags"
+                search={search}
+                onAdd={onAdd}
+                onRemove={noop}
+            />,
+        );
+        await screen.getByText('performance').click();
+        await userEvent.keyboard('{ArrowDown}{ArrowLeft}{ArrowDown}{Enter}');
+        expect(onAdd).toHaveBeenCalledWith('security');
+    });
+
     test('keeps the entries when Backspace erases searched text', async () => {
         const onRemove = vi.fn();
         const screen = await render(
