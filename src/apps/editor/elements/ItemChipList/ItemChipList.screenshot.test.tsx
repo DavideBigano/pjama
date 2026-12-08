@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { describe, expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { ItemChip } from './ItemChip';
+import { ItemChipList } from './ItemChipList';
 
 /** A 240px frame on a card's surface; the screenshots capture it. */
 function Frame({ children }: { children: ReactNode }) {
@@ -20,15 +20,25 @@ function Frame({ children }: { children: ReactNode }) {
     );
 }
 
-describe('ItemChip', () => {
+const noop = () => {};
+
+const noSearch = () => [];
+
+describe('ItemChipList', () => {
     test('displays a fallback icon for types without one', async () => {
         const screen = await render(
-            <ItemChip
-                item={{
-                    id: '4f1c2a9e-0000-4000-8000-000000000003',
-                    type: '@acme/threat',
-                    name: 'session hijacking',
-                }}
+            <ItemChipList
+                items={[
+                    {
+                        id: '4f1c2a9e-0000-4000-8000-000000000003',
+                        type: '@acme/threat',
+                        name: 'session hijacking',
+                    },
+                ]}
+                search={noSearch}
+                onAdd={noop}
+                onRemove={noop}
+                placeholder="Search threats"
             />,
             { wrapper: Frame },
         );
@@ -39,11 +49,17 @@ describe('ItemChip', () => {
 
     test('unnamed, hovered', async () => {
         const screen = await render(
-            <ItemChip
-                item={{
-                    id: '4f1c2a9e-0000-4000-8000-000000000002',
-                    type: '@pjama/dependency',
-                }}
+            <ItemChipList
+                items={[
+                    {
+                        id: '4f1c2a9e-0000-4000-8000-000000000002',
+                        type: '@pjama/dependency',
+                    },
+                ]}
+                search={noSearch}
+                onAdd={noop}
+                onRemove={noop}
+                placeholder="Search dependencies"
             />,
             { wrapper: Frame },
         );
@@ -55,11 +71,17 @@ describe('ItemChip', () => {
 
     test('unnamed, with ellipses', async () => {
         const screen = await render(
-            <ItemChip
-                item={{
-                    id: '4f1c2a9e-0000-4000-8000-000000000004',
-                    type: '@pjama/component-to-resource',
-                }}
+            <ItemChipList
+                items={[
+                    {
+                        id: '4f1c2a9e-0000-4000-8000-000000000004',
+                        type: '@pjama/component-to-resource',
+                    },
+                ]}
+                search={noSearch}
+                onAdd={noop}
+                onRemove={noop}
+                placeholder="Search relations"
             />,
             { wrapper: Frame },
         );
