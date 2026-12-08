@@ -31,10 +31,12 @@
     --color-border-control: var(--zinc-400);
     --color-grid-dot: var(--zinc-250);
 
-    /* interaction */
-    --color-hover: var(--zinc-100);
-    --color-hover-strong: var(--zinc-200);
-    --color-hover-chip: var(--zinc-175);
+    /* interaction: neutral fills and hovers are translucent, so they read the same on any surface */
+    --color-fill: rgb(var(--zinc-900-rgb) / 0.05);
+    --color-fill-code: rgb(var(--zinc-900-rgb) / 0.06);
+    --color-hover: rgb(var(--zinc-900-rgb) / 0.07);
+    --color-hover-strong: rgb(var(--zinc-900-rgb) / 0.11);
+    --color-hover-chip: rgb(var(--zinc-900-rgb) / 0.09);
     --color-selected: var(--indigo-50);
     --color-focus-ring: rgb(var(--indigo-600-rgb) / 0.15);
 
@@ -60,6 +62,15 @@
     --color-part-of-border: var(--violet-300);
     --color-part-of-subtle: var(--violet-50);
     --color-relation: var(--zinc-600);
+
+    /* syntax highlighting in code blocks */
+    --syntax-comment: var(--zinc-500);
+    --syntax-keyword: var(--violet-600);
+    --syntax-string: var(--emerald-700);
+    --syntax-number: var(--amber-800);
+    --syntax-function: var(--indigo-700);
+    --syntax-type: var(--sky-700);
+    --syntax-deletion: var(--red-700);
 
     /* elevation */
     --shadow-sm: 0 1px 3px rgb(var(--black-rgb) / 0.05);
@@ -114,6 +125,11 @@
     --control-md: 28px;
     --row-height: 32px;
     --topbar-height: 52px;
+
+    --icon-sm: 12px;
+    --icon-md: 14px;
+    --icon-lg: 16px;
+    --icon-stroke: 1.75;
 
     --layer-popover: 10;
     --layer-overlay: 20;

@@ -1,0 +1,66 @@
+.pill {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    height: var(--control-xs);
+    padding: 0 var(--space-xs);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-fill);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: copy;
+}
+
+.pill:hover {
+    background: var(--color-hover-strong);
+    color: var(--color-text);
+}
+
+.pill:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.icon {
+    position: absolute;
+    inset-block: 0;
+    right: var(--space-xs);
+    margin-block: auto;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+}
+
+.pill:hover .icon,
+.pill:focus-visible .icon {
+    opacity: 1;
+}
+
+/* The id's end fades out under the icon */
+.pill:hover .id,
+.pill:focus-visible .id {
+    mask-image: linear-gradient(to right, currentColor 45%, transparent 75%);
+}
+
+/* Every state sits in the same cell, so the widest sets the pill's width */
+.face {
+    grid-area: 1 / 1;
+}
+
+.inactive {
+    visibility: hidden;
+}
+
+.announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

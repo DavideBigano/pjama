@@ -905,7 +905,9 @@
         "requirements": [
           "REQ-215",
           "REQ-226",
-          "REQ-421"
+          "REQ-421",
+          "REQ-468",
+          "REQ-472"
         ],
         "interfaces": [
           "IF-006"
@@ -922,7 +924,8 @@
         "src/libs/map/vite.config.ts",
         "src/apps/editor/vite.config.ts",
         "src/scripts/editor/vite.config.ts",
-        "src/apps/editor/.storybook/vitest.setup.ts"
+        "src/apps/editor/.storybook/vitest.setup.ts",
+        "src/apps/editor/screenshot.setup.ts"
       ],
       "folder": "FOL-010"
     },
@@ -969,7 +972,10 @@
           "REQ-223",
           "REQ-224",
           "REQ-225",
-          "REQ-229"
+          "REQ-229",
+          "REQ-469",
+          "REQ-470",
+          "REQ-471"
         ],
         "interfaces": [
           "IF-005"
@@ -982,7 +988,8 @@
         "Biome"
       ],
       "sourceLocation": [
-        "biome.json"
+        "biome.json",
+        ".vscode/"
       ],
       "folder": "FOL-010"
     },
@@ -1979,6 +1986,334 @@
         "src/apps/editor/styles/"
       ],
       "folder": "FOL-002"
+    },
+    {
+      "id": "COM-119",
+      "label": "Editor icons",
+      "summary": "The icon set the editor draws from, each icon named after the concept it stands for.",
+      "depth": "icons",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-432",
+          "REQ-433"
+        ]
+      },
+      "partOf": [
+        "COM-003"
+      ],
+      "technologies": [
+        "React",
+        "Lucide"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/icons/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-120",
+      "label": "Chip",
+      "summary": "A small tag, optionally led by an icon, linking somewhere and removable.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-434",
+          "REQ-493",
+          "REQ-494",
+          "REQ-489",
+          "REQ-490",
+          "REQ-504",
+          "REQ-506"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/Chip/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-121",
+      "label": "Item chip list",
+      "summary": "A chip list of items, each linking to its page, searching for the items to add.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-435",
+          "REQ-436",
+          "REQ-437",
+          "REQ-495"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/ItemChipList/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-122",
+      "label": "Icon button",
+      "summary": "A borderless button showing only an icon.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-438",
+          "REQ-439",
+          "REQ-440"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/IconButton/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-123",
+      "label": "Text field",
+      "summary": "Text shown as is until clicked, then edited in place.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-441",
+          "REQ-442",
+          "REQ-443",
+          "REQ-444",
+          "REQ-445",
+          "REQ-467"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/TextField/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-124",
+      "label": "Markdown notes",
+      "summary": "Notes rendered as markdown until clicked, then edited as raw text.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-446",
+          "REQ-447",
+          "REQ-448",
+          "REQ-477",
+          "REQ-486",
+          "REQ-487",
+          "REQ-480",
+          "REQ-481",
+          "REQ-482",
+          "REQ-483",
+          "REQ-484",
+          "REQ-485",
+          "REQ-488"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React",
+        "react-markdown",
+        "remark-gfm",
+        "remark-breaks",
+        "rehype-highlight"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/MarkdownNotes/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-125",
+      "label": "Menu",
+      "summary": "A button opening a list of actions.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-449",
+          "REQ-450",
+          "REQ-476",
+          "REQ-473",
+          "REQ-474",
+          "REQ-475"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React",
+        "Floating UI"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/Menu/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-126",
+      "label": "Chip list",
+      "summary": "A list of chips edited in place, searching for the ones to add.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-451",
+          "REQ-452",
+          "REQ-496",
+          "REQ-508",
+          "REQ-497",
+          "REQ-498",
+          "REQ-499",
+          "REQ-500",
+          "REQ-453",
+          "REQ-507"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/ChipList/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-127",
+      "label": "Spec card",
+      "summary": "A spec as a card, closed to sum it up or open to edit it, with its category and the checks and specs it links to.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-454",
+          "REQ-455",
+          "REQ-456",
+          "REQ-457",
+          "REQ-458",
+          "REQ-466",
+          "REQ-459",
+          "REQ-460",
+          "REQ-461"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/SpecCard/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-128",
+      "label": "Requirement card",
+      "summary": "A requirement of the component page, as a spec card whose menu deletes it.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-462"
+        ]
+      },
+      "partOf": [
+        "COM-021"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/components/RequirementCard/"
+      ],
+      "folder": "FOL-001"
+    },
+    {
+      "id": "COM-129",
+      "label": "Id pill",
+      "summary": "An item id shown trimmed, copied whole by clicking it.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-463",
+          "REQ-464",
+          "REQ-465",
+          "REQ-491",
+          "REQ-492"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/IdPill/"
+      ],
+      "folder": "FOL-002"
+    },
+    {
+      "id": "COM-130",
+      "label": "Selector",
+      "summary": "The options of a search, as a listbox driven by the field searching.",
+      "depth": "",
+      "level": "low-level",
+      "specs": {
+        "requirements": [
+          "REQ-501",
+          "REQ-502",
+          "REQ-503",
+          "REQ-505"
+        ]
+      },
+      "partOf": [
+        "COM-022"
+      ],
+      "technologies": [
+        "React"
+      ],
+      "sourceLocation": [
+        "src/apps/editor/elements/Selector/"
+      ],
+      "folder": "FOL-002"
     }
   ],
   "folders": [
@@ -2614,6 +2949,148 @@
       "to": "COM-118",
       "reliesOn": [
         "REQ-431"
+      ]
+    },
+    {
+      "id": "REL-115",
+      "label": "UI elements draw icons from the editor icons",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-022",
+      "to": "COM-119",
+      "reliesOn": [
+        "REQ-432",
+        "REQ-433"
+      ]
+    },
+    {
+      "id": "REL-116",
+      "label": "The list view draws icons from the editor icons",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-019",
+      "to": "COM-119",
+      "reliesOn": [
+        "REQ-432",
+        "REQ-433"
+      ]
+    },
+    {
+      "id": "REL-117",
+      "label": "The graph view draws icons from the editor icons",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-020",
+      "to": "COM-119",
+      "reliesOn": [
+        "REQ-432",
+        "REQ-433"
+      ]
+    },
+    {
+      "id": "REL-118",
+      "label": "The requirement card is built on the spec card",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-128",
+      "to": "COM-127",
+      "reliesOn": [
+        "REQ-454",
+        "REQ-455",
+        "REQ-456",
+        "REQ-457",
+        "REQ-458",
+        "REQ-466",
+        "REQ-459",
+        "REQ-460",
+        "REQ-461"
+      ]
+    },
+    {
+      "id": "REL-119",
+      "label": "The spec card shows its spec's id with the id pill",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-127",
+      "to": "COM-129",
+      "reliesOn": [
+        "REQ-463",
+        "REQ-464",
+        "REQ-465"
+      ]
+    },
+    {
+      "id": "REL-120",
+      "label": "Shortens unnamed items' ids as the id pill does",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-121",
+      "to": "COM-129",
+      "reliesOn": [
+        "REQ-463"
+      ]
+    },
+    {
+      "id": "REL-121",
+      "label": "The item chip list is a chip list of items",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-121",
+      "to": "COM-126",
+      "reliesOn": [
+        "REQ-451",
+        "REQ-452",
+        "REQ-496",
+        "REQ-497",
+        "REQ-498",
+        "REQ-499",
+        "REQ-500",
+        "REQ-453",
+        "REQ-507"
+      ]
+    },
+    {
+      "id": "REL-122",
+      "label": "Lists its search's options in the selector",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-126",
+      "to": "COM-130",
+      "reliesOn": [
+        "REQ-501",
+        "REQ-502",
+        "REQ-503",
+        "REQ-505"
+      ]
+    },
+    {
+      "id": "REL-123",
+      "label": "Shows its entries as chips",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-126",
+      "to": "COM-120",
+      "reliesOn": [
+        "REQ-434",
+        "REQ-493",
+        "REQ-494",
+        "REQ-489",
+        "REQ-504",
+        "REQ-506"
+      ]
+    },
+    {
+      "id": "REL-125",
+      "label": "Lists checks and origins in item chip lists",
+      "summary": "",
+      "kind": "uses",
+      "from": "COM-127",
+      "to": "COM-121",
+      "reliesOn": [
+        "REQ-435",
+        "REQ-436",
+        "REQ-437",
+        "REQ-495"
       ]
     }
   ],
@@ -3776,7 +4253,7 @@
     {
       "id": "REQ-219",
       "label": "Named exports enforced",
-      "summary": "The linter rejects default exports, except where a tool requires one and the exception is marked inline.",
+      "summary": "The linter rejects default exports, except where a tool requires one: marked inline, or for a whole kind of file in the config, as with stories.",
       "verifiedBy": []
     },
     {
@@ -4967,19 +5444,20 @@
       "label": "UI piece layout",
       "summary": "One PascalCase folder per piece, in `components/` (bespoke) or `elements/` (reused), holding its `.tsx`, tests, stories and `__screenshots__/`.",
       "verifiedBy": [],
-      "notes": "Folder `X/` holds `X.tsx`, `X.stories.tsx`, `__screenshots__/` and, when needed, `X.test.tsx` (behaviour) and `X.screenshot.test.tsx` (looks the stories do not cover). Reuse, not size or state, decides whether a piece is a component or an element."
+      "notes": "Folder `X/` holds `X.tsx`, `X.stories.tsx`, `__screenshots__/` and, when needed, `X.test.tsx` (behaviour) and `X.screenshot.test.tsx` (states and edge cases the stories don't cover). Reuse, not size or state, decides whether a piece is a component or an element."
     },
     {
       "id": "REQ-415",
       "label": "Stories for every UI piece",
-      "summary": "Every component and element has stories covering its main states.",
+      "summary": "Every component and element has stories, one per configuration worth browsing: a sandbox to see and try it.",
       "verifiedBy": []
     },
     {
       "id": "REQ-416",
       "label": "Stories are screenshot tests",
-      "summary": "Each story is also a screenshot test. Looks the stories do not cover go in screenshot tests, behaviour in unit tests.",
-      "verifiedBy": []
+      "summary": "Each story is also a full-page screenshot test. Other states and edge cases go in screenshot tests, behaviour in unit tests.",
+      "verifiedBy": [],
+      "notes": "Screenshot tests cover what stories can't reach, such as hover or focus, and edge cases that would clutter the sandbox. They capture just the element, and each state is screenshotted in one place only, so it has a single baseline."
     },
     {
       "id": "REQ-417",
@@ -5020,8 +5498,8 @@
     },
     {
       "id": "REQ-424",
-      "label": "Stories tested at every viewport",
-      "summary": "Each story runs as a test once per chosen viewport, with its own screenshot baseline for each.",
+      "label": "Page stories tested at every viewport",
+      "summary": "Stories tagged `page`, which lay out with the viewport, run once per chosen viewport with a baseline each. Every other story runs once, at one viewport.",
       "verifiedBy": []
     },
     {
@@ -5082,8 +5560,466 @@
     {
       "id": "REQ-431",
       "label": "Style parameters",
-      "summary": "Each theme defines the same style parameters: colours, shadows, type, spacing, shapes, sizes, layers and motion.",
-      "notes": "- **Surfaces:** `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`, `--color-surface-dim`, `--color-surface-inverse`, `--color-overlay`\n- **Text:** `--color-text`, `--color-text-secondary`, `--color-text-tertiary`, `--color-text-muted`, `--color-text-faint`, `--color-text-inverse`, `--color-text-on-accent`\n- **Lines:** `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-grid-dot`\n- **Interaction:** `--color-hover`, `--color-hover-strong`, `--color-hover-chip`, `--color-selected`, `--color-focus-ring`\n- **Accent:** `--color-accent`, `--color-accent-hover`, `--color-accent-text`, `--color-accent-border`, `--color-accent-glow`\n- **Status:** `--color-danger`, `--color-danger-hover`, `--color-danger-subtle`, `--color-warning`, `--color-warning-text`, `--color-warning-subtle`, `--color-warning-subtle-hover`, `--color-warning-border`\n- **Graph:** `--color-part-of`, `--color-part-of-border`, `--color-part-of-subtle`, `--color-relation`\n- **Elevation:** `--shadow-sm`, `--shadow-hover`, `--shadow-raised`, `--shadow-popover`, `--shadow-dialog`, `--shadow-node`, `--shadow-focus`, `--shadow-focus-edge`\n- **Type:** `--font-sans`, `--font-mono`, `--leading`\n- **Text sizes:** `--text-2xs`, `--text-xs`, `--text-sm`, `--text-md`, `--text-base`, `--text-lg`, `--text-xl`, `--text-2xl`\n- **Weights:** `--weight-regular`, `--weight-medium`, `--weight-semibold`, `--weight-bold`\n- **Spacing:** `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl`\n- **Radii:** `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-full`\n- **Sizes:** `--control-xs`, `--control-sm`, `--control-md`, `--row-height`, `--topbar-height`\n- **Layers:** `--layer-popover`, `--layer-overlay`, `--layer-menu`\n- **Motion:** `--duration-fast`, `--duration-base`",
+      "summary": "Each theme defines the same style parameters: colours, syntax colours, shadows, type, spacing, shapes, sizes, icons, layers and motion.",
+      "notes": "- **Surfaces:** `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-surface-sunken`, `--color-surface-dim`, `--color-surface-inverse`, `--color-overlay`\n- **Text:** `--color-text`, `--color-text-secondary`, `--color-text-tertiary`, `--color-text-muted`, `--color-text-faint`, `--color-text-inverse`, `--color-text-on-accent`\n- **Lines:** `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-grid-dot`\n- **Interaction:** `--color-fill`, `--color-fill-code`, `--color-hover`, `--color-hover-strong`, `--color-hover-chip`, `--color-selected`, `--color-focus-ring`\n- **Accent:** `--color-accent`, `--color-accent-hover`, `--color-accent-text`, `--color-accent-border`, `--color-accent-glow`\n- **Status:** `--color-danger`, `--color-danger-hover`, `--color-danger-subtle`, `--color-warning`, `--color-warning-text`, `--color-warning-subtle`, `--color-warning-subtle-hover`, `--color-warning-border`\n- **Graph:** `--color-part-of`, `--color-part-of-border`, `--color-part-of-subtle`, `--color-relation`\n- **Syntax:** `--syntax-comment`, `--syntax-keyword`, `--syntax-string`, `--syntax-number`, `--syntax-function`, `--syntax-type`, `--syntax-deletion`\n- **Elevation:** `--shadow-sm`, `--shadow-hover`, `--shadow-raised`, `--shadow-popover`, `--shadow-dialog`, `--shadow-node`, `--shadow-focus`, `--shadow-focus-edge`\n- **Type:** `--font-sans`, `--font-mono`, `--leading`\n- **Text sizes:** `--text-2xs`, `--text-xs`, `--text-sm`, `--text-md`, `--text-base`, `--text-lg`, `--text-xl`, `--text-2xl`\n- **Weights:** `--weight-regular`, `--weight-medium`, `--weight-semibold`, `--weight-bold`\n- **Spacing:** `--space-3xs`, `--space-2xs`, `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl`\n- **Radii:** `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-full`\n- **Sizes:** `--control-xs`, `--control-sm`, `--control-md`, `--row-height`, `--topbar-height`\n- **Icons:** `--icon-sm`, `--icon-md`, `--icon-lg`, `--icon-stroke`\n- **Layers:** `--layer-popover`, `--layer-overlay`, `--layer-menu`\n- **Motion:** `--duration-fast`, `--duration-base`",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-432",
+      "label": "Icons named by meaning",
+      "summary": "UI code takes its icons only from the editor's icon set, where each is named after what it stands for, so every concept is drawn with the same icon everywhere.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-433",
+      "label": "Item kind icons",
+      "summary": "One icon per kind of item and per relationship people tell apart; a shared link icon for pjama's other relationships and a generic icon for any other type.",
+      "notes": "`ComponentIcon`, `RequirementIcon`, `UseCaseIcon`, `InterfaceIcon`, `SnippetIcon`, `TypeIcon`, `MockupIcon`, `TechnologyIcon`, `ActorIcon`, `ResourceIcon`, `DecisionIcon`, `ReviewIcon`, `TestIcon`\n- **Relationships:** `ContainmentIcon` and `ImplementationIcon` (the same up-down arrows: specs pass down a hierarchy), `DependencyIcon` (left-right arrows: one component uses another), `DerivationIcon`, `EnforcedIcon`\n- **Other relationships** (`@pjama/<source>-to-<target>`): `RelationshipIcon`\n- **Anything else** (sub-items, other namespaces): `GenericItemIcon`",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-434",
+      "label": "Chip content",
+      "summary": "Shows a text label, optionally led by an icon. The caller can replace how the label is shown (e.g. with styled parts) while the label stays the chip's plain text.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-435",
+      "label": "Item identity",
+      "summary": "Each chip shows the item's type icon (or a generic one) and its name; without a name, its readable type and short id.",
+      "verifiedBy": [],
+      "notes": "The readable type drops the namespace and uses sentence case with spaces for hyphens: `@pjama/use-case` reads `Use case`. The short id is the one the id pill shows."
+    },
+    {
+      "id": "REQ-436",
+      "label": "Link to the item",
+      "summary": "Clicking an item's chip while the list is idle opens the item's page.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-437",
+      "label": "Searching items",
+      "summary": "The search returns items, offered with their type icon, their name (or type when unnamed) and short id; adding and removing report the item's id.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-438",
+      "label": "Labelled icon",
+      "summary": "The button is named for screen readers and shows its label on hover.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-439",
+      "label": "Never submits",
+      "summary": "The button never submits a surrounding form.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-440",
+      "label": "Danger tone",
+      "summary": "A danger tone marks destructive actions.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-441",
+      "label": "Click to edit",
+      "summary": "Clicking the text turns it into an text field focused with the caret at the end.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-442",
+      "label": "Commit or drop",
+      "summary": "Enter or leaving the editor commits the edit; Escape drops it. An unchanged value isn't reported.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-443",
+      "label": "Placeholder",
+      "summary": "An empty value shows a placeholder.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-444",
+      "label": "Multiline",
+      "summary": "A multiline field breaks lines with Shift+Enter.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-445",
+      "label": "Suggestions",
+      "summary": "While typing, the field proposes the values it is given.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-446",
+      "label": "Rendered notes",
+      "summary": "At rest the notes are rendered as markdown, or show a placeholder when empty.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-447",
+      "label": "Click to edit notes",
+      "summary": "Clicking the notes, except on a task's box or a code block's copy button, edits the raw markdown.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-448",
+      "label": "Commit or drop notes",
+      "summary": "Leaving the editor or Ctrl+Enter commits the edit; Escape drops it.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-449",
+      "label": "Actions list",
+      "summary": "The button opens a list of actions, each with an icon and a label, optionally in a danger tone.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-450",
+      "label": "Menu closing",
+      "summary": "Picking an action, Escape or clicking elsewhere closes the menu.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-451",
+      "label": "Edit mode",
+      "summary": "Clicking the list, or Enter while it has focus, enters edit mode; Escape, clicking or moving focus elsewhere leaves it.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-452",
+      "label": "Searching to add",
+      "summary": "While editing, typing after the entries searches the options, listed under the list box; picking one adds it at the end.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-453",
+      "label": "Empty list",
+      "summary": "An empty list shows a placeholder while not being edited.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-454",
+      "label": "Closed card",
+      "summary": "Closed, the card shows the spec's name, its description clamped to two lines, and its tags: its own first, then those it is given.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-455",
+      "label": "Open card",
+      "summary": "Open, the card edits the spec's name, description and notes, then shows the fields it is given and its own last, each group set apart by a rule.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-456",
+      "label": "Opening and closing",
+      "summary": "Clicking the card outside its controls, or its name while closed, asks to open or close it. The card doesn't own whether it's open.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-457",
+      "label": "Whole spec reported",
+      "summary": "Editing a field reports the whole spec with that field changed.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-458",
+      "label": "Card actions",
+      "summary": "An always visible actions menu holds the actions it is given.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-459",
+      "label": "Spec tags",
+      "summary": "Closed, the card tags the spec's category and how many checks enforce it, or that none does.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-460",
+      "label": "Category and links",
+      "summary": "Open, the card edits the category, proposing the map's categories, and lists the checks enforcing the spec and the specs it derives from.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-461",
+      "label": "Linking checks and origins",
+      "summary": "The checks and origins lists search through the page, which links the picked check or origin, or creates and links one named after the search; removing one asks to unlink it by id.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-462",
+      "label": "Deleting a requirement",
+      "summary": "The card's menu asks to delete the requirement.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-463",
+      "label": "Trimmed id",
+      "summary": "Shows the first group of the item's UUID, with the full id on hover.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-464",
+      "label": "Copy on click",
+      "summary": "Clicking the pill copies the full id to the clipboard.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-465",
+      "label": "Copy outcome",
+      "summary": "After a click the pill briefly reads \"Copied\" or \"Failed\", then shows the trimmed id again; screen readers hear the same outcome.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-466",
+      "label": "Spec id",
+      "summary": "The card's header shows the spec's id as an id pill, whether the card is open or closed.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-467",
+      "label": "Shows spec's id",
+      "summary": "Shows the spec's id in an IdPill component.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-468",
+      "label": "Screenshot tests start at rest",
+      "summary": "Each `*.screenshot.test.tsx` test starts with the pointer away from the page, so nothing shows as hovered unless the test hovers it.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-469",
+      "label": "Block statements",
+      "summary": "Every `if`, `else` and loop body is a block in braces. The fix is safe, so it's applied on save too.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-470",
+      "label": "CSS Modules syntax",
+      "summary": "CSS files are parsed as CSS Modules, so syntax such as `:global(...)` passes.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-471",
+      "label": "Format on save",
+      "summary": "In VS Code, saving a file formats it with Biome, applies its safe fixes and sorts its imports.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-472",
+      "label": "Behaviour tests in a browser",
+      "summary": "`*.test.tsx` behaviour tests run in headless Chromium, so React components render in a real DOM; `*.test.ts` files run in Node.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-473",
+      "label": "Menu stays in view",
+      "summary": "The list is never clipped by its container: it shifts sideways to stay on screen and opens above the button when there is no room below.",
+      "notes": "Uses Floating UI until CSS anchor positioning is supported across major browsers (see todo.md).",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-474",
+      "label": "Hidden when empty",
+      "summary": "A menu without actions doesn't show its button.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-475",
+      "label": "Keyboard focus ring",
+      "summary": "An action focused from the keyboard shows the focus ring, distinct from the hover background.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-476",
+      "label": "Menu default position",
+      "summary": "When there is room, the list opens below the button, its right edge aligned with the button's, separated by a small gap.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-477",
+      "label": "Caret under the click",
+      "summary": "Clicking the rendered notes opens the editor with the caret on the clicked character; when that can't be found, or when opened from the keyboard, the caret goes to the end.",
+      "notes": "The click is matched to the markdown through each element's source offsets, so text spelled differently in the source (e.g. an entity) falls back to the end.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-480",
+      "label": "Line breaks kept",
+      "summary": "Every line break in the notes renders as one, in paragraphs and quotes alike.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-481",
+      "label": "Code blocks",
+      "summary": "Code blocks render as a single block that scrolls sideways when a line is too long, highlighted when they name a language.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-482",
+      "label": "Quotes",
+      "summary": "Quotes render with a left border, spaced like paragraphs.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-483",
+      "label": "List continuation",
+      "summary": "In the editor, Enter in a list item or quote starts the next one with the same marker, numbered one up and unticked; Enter on an empty item removes its marker.",
+      "notes": "Shift+Enter inserts a plain line break. The inserted marker stays in the browser's undo history.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-484",
+      "label": "Tab indents",
+      "summary": "In the editor, Tab indents the lines the selection touches by four spaces and Shift+Tab outdents them, instead of moving the focus out.",
+      "notes": "Four spaces nest a list item under any bullet or number. Leaving the editor from the keyboard takes Ctrl+Enter (commit) or Escape (drop).",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-485",
+      "label": "Code block header",
+      "summary": "A code block shows the language it names, if any, and a button copying its code, which briefly tells whether the copy worked.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-486",
+      "label": "Supported markdown",
+      "summary": "The notes render a defined subset of CommonMark and GitHub-flavoured markdown; everything else shows as the text it's written in, never as broken or unsafe output.",
+      "notes": "**Rendered:** paragraphs and line breaks, headings (`#` and underlined), bold, italic, strikethrough, inline code, fenced and indented code blocks (highlighted for the languages highlight.js ships as common), quotes, bullet, numbered and task lists, nested lists, horizontal rules, escapes and entities.\n\n**Shown as written:** links and images of every kind (inline, reference-style, bare URLs, file paths, link definitions), footnotes, tables, raw HTML.\n\n**Rendered as plain text, without their meaning:** GitHub alerts (`> [!NOTE]`, as a plain quote), math, Mermaid diagrams, emoji shortcodes, `==highlight==`, `~sub~`, `^sup^`, definition lists, frontmatter. Headings get no anchors.\n\nWhat's left out, and why, is tracked in todo.md.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-487",
+      "label": "Task boxes toggle",
+      "summary": "Clicking a task's box ticks or unticks it in the markdown, without opening the editor.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-488",
+      "label": "Code stands out on hover",
+      "summary": "Code blocks and inline code stay visibly darker than the notes around them, whether or not the notes are hovered.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-489",
+      "label": "Long names truncate",
+      "summary": "A label too long for the space the chip has is cut short with an ellipsis, and shows in full on hover, so the chip never overflows its container.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-490",
+      "label": "Keyboard focus rings",
+      "summary": "The link and the remove button each show a focus ring when reached from the keyboard.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-491",
+      "label": "Copy icon on hover",
+      "summary": "Hovering or focusing the pill shows a copy icon over the end of the id, which fades out beneath it, so the pill keeps its width and leaves no empty space at rest.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-492",
+      "label": "Constant width",
+      "summary": "The pill is as wide in every state as its widest one, so the copy feedback never changes its width.",
+      "notes": "Every state is laid out at once, the inactive ones hidden. Feedback words are kept no longer than a short id (8 characters), so in English the pill is as wide as the id; a translation that can't fit keeps the width constant within its language.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-493",
+      "label": "Optional link",
+      "summary": "Given an href, the whole chip but its remove button is a plain link, tinted on hover.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-494",
+      "label": "Optional removal",
+      "summary": "Given a remove handler, the chip shows a remove button named after its label, tinted as a danger on hover.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-495",
+      "label": "Short ids stay whole",
+      "summary": "An unnamed item's type label truncates before its short id, so unnamed items of the same type stay distinguishable; on hover the short id follows the link's colour, a step fainter.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-496",
+      "label": "Highlighting entries",
+      "summary": "Left or Backspace at the start of the search highlights the last entry, as does clicking an entry; Left and Right move it; Backspace or Delete remove it and highlight the one before or after.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-497",
+      "label": "Added options hidden",
+      "summary": "Options whose key is already in the list are not offered.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-498",
+      "label": "Creating entries",
+      "summary": "When the caller allows it, the searched text is offered for creation after the options, unless empty or the label, whatever its case, of an option found, even one in the list.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-499",
+      "label": "Closing on select",
+      "summary": "A parameter chooses whether edit mode ends after a pick or stays for picking more.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-500",
+      "label": "Entries as chips",
+      "summary": "Entries are chips built from the content the caller gives (label, icon, link), so item chips and plain text chips both fit; the list wires their removal and highlight itself.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-501",
+      "label": "Grouped options",
+      "summary": "Options are listed in the groups the caller gives, under their labels when given.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-502",
+      "label": "Set-apart options",
+      "summary": "An option can replace how its label is shown and take an accent tone, setting it apart from the options found, e.g. an offer to create.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-503",
+      "label": "Driven by the field",
+      "summary": "Up and Down in the field searching move the active option, as does the mouse moving over one, and Enter selects it. It restarts at the first when the options change; clicks keep focus in the field.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-504",
+      "label": "Out of the Tab order",
+      "summary": "A chip can keep its link and remove button out of the Tab order, for lists moving through their entries otherwise.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-505",
+      "label": "Hint bar",
+      "summary": "A bar under the options always tells that Esc closes them.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-506",
+      "label": "Highlighted",
+      "summary": "A chip can be shown highlighted, with an accent ring and the selected fill, e.g. as the current chip of a list keeping the focus elsewhere.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-507",
+      "label": "Tab order",
+      "summary": "While idle, Tab reaches each chip; while editing, the chips leave the Tab order, so Tab and Shift+Tab move past the whole list and end edit mode.",
+      "verifiedBy": []
+    },
+    {
+      "id": "REQ-508",
+      "label": "Options shown from the field",
+      "summary": "The options show while the caret is in the search field and hide while an entry is highlighted; typing, Up, Down, Enter, or Right past the last entry bring them back.",
       "verifiedBy": []
     }
   ],

@@ -1,0 +1,161 @@
+.notes {
+    display: block;
+    width: calc(100% + 2 * var(--space-xs));
+    margin: 0 calc(-1 * var(--space-xs));
+    padding: var(--space-3xs) var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--color-text-tertiary);
+    font: inherit;
+    font-size: var(--text-md);
+    overflow-wrap: anywhere;
+    cursor: text;
+}
+
+.notes:hover {
+    background: var(--color-hover);
+}
+
+.notes:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.notes > :first-child {
+    margin-top: 0;
+}
+
+.notes > :last-child {
+    margin-bottom: 0;
+}
+
+.notes p,
+.notes ul,
+.notes ol,
+.notes blockquote {
+    margin: 0 0 var(--space-2xs);
+}
+
+.notes ul,
+.notes ol {
+    padding-left: var(--space-xl);
+}
+
+.notes code {
+    padding: 0 var(--space-2xs);
+    border-radius: var(--radius-sm);
+    background: var(--color-fill-code);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+}
+
+.notes pre code {
+    padding: 0;
+    background: none;
+}
+
+.notes blockquote {
+    padding-left: var(--space-sm);
+    border-left: 2px solid var(--color-border-strong);
+}
+
+/* A task's box takes the place of its bullet, so tasks and plain items line up in one list */
+.notes :global(.task-list-item) {
+    margin-left: calc(-1 * var(--space-xl));
+    list-style: none;
+}
+
+.notes :global(.task-list-item) input {
+    margin: 0 var(--space-2xs) 0 0;
+    vertical-align: middle;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.notes h1,
+.notes h2,
+.notes h3,
+.notes h4,
+.notes h5,
+.notes h6 {
+    margin: var(--space-sm) 0 var(--space-2xs);
+    color: var(--color-text-secondary);
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading);
+}
+
+.notes h1 {
+    font-size: var(--text-xl);
+}
+
+.notes h2 {
+    font-size: var(--text-lg);
+}
+
+.notes h3 {
+    font-size: var(--text-base);
+}
+
+.notes hr {
+    margin: var(--space-sm) 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.notes :global(.hljs-comment),
+.notes :global(.hljs-quote) {
+    color: var(--syntax-comment);
+    font-style: italic;
+}
+
+.notes :global(.hljs-keyword),
+.notes :global(.hljs-selector-tag),
+.notes :global(.hljs-meta) {
+    color: var(--syntax-keyword);
+}
+
+.notes :global(.hljs-string),
+.notes :global(.hljs-regexp),
+.notes :global(.hljs-addition) {
+    color: var(--syntax-string);
+}
+
+.notes :global(.hljs-number),
+.notes :global(.hljs-literal),
+.notes :global(.hljs-symbol) {
+    color: var(--syntax-number);
+}
+
+.notes :global(.hljs-title),
+.notes :global(.hljs-section) {
+    color: var(--syntax-function);
+}
+
+.notes :global(.hljs-type),
+.notes :global(.hljs-built_in),
+.notes :global(.hljs-attr),
+.notes :global(.hljs-attribute),
+.notes :global(.hljs-property) {
+    color: var(--syntax-type);
+}
+
+.notes :global(.hljs-deletion) {
+    color: var(--syntax-deletion);
+}
+
+.editing,
+.editing:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-focus);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    outline: none;
+    resize: vertical;
+}
+
+.placeholder {
+    color: var(--color-text-faint);
+}

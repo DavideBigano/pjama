@@ -30,4 +30,14 @@
 - copy/paste/duplication spec options
 - movable spec cards
 
-- [ ] Make the files written by the editor compatible with formatters like biome, prettier and eslint
+- [ ] Make the files written by the editor compatible with formatters like biome, prettier and eslint- [ ] **Replace Floating UI in the editor's `Menu` with CSS anchor positioning.** Once anchor positioning is supported across major browsers, render the menu with the Popover API and position it with `position-anchor` and `position-try-fallbacks: flip-inline, flip-block`, then drop the `@floating-ui/react` dependency.
+- [ ] **Markdown the editor's notes don't support yet.** `MarkdownNotes` shows these as the text they're written in, or renders them as plain text:
+  - **Links and images**, of every kind: URLs, bare URLs, file paths, reference-style links and their definitions. Relative paths would resolve against the editor page's URL, and `file:` links are stripped as unsafe; pjama paths are relative to the project root. Deciding how they open (an IDE link like `vscode://file/<root>/<path>`, or served by the editor's server) comes first; `MarkdownNotes` would then take a prop turning a link into a URL. Images also need sizing so they don't overflow the notes.
+  - **Footnotes.** Their links are `#…` anchors, which clash with the editor's hash routing (`#/items/<id>`).
+  - **Tables.** A wide table would overflow the notes horizontally.
+  - **Raw HTML** (`<details>`, `<br>`, …), shown escaped. Rendering it needs sanitising.
+  - **GitHub alerts** (`> [!NOTE]`), rendered as plain quotes.
+  - **Math** (`$…$`) and **Mermaid** diagrams.
+  - **Emoji shortcodes** (`:smile:`).
+  - **Heading anchors**: headings get no ids.
+  - **`==highlight==`, `~sub~`, `^sup^`, definition lists and frontmatter.**

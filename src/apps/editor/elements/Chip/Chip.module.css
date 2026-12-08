@@ -1,0 +1,82 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    height: var(--control-xs);
+    border-radius: var(--radius-md);
+    background: var(--color-fill);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+}
+
+.chip :global(.lucide) {
+    flex-shrink: 0;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.content {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-width: 0;
+    height: 100%;
+    padding: 0 var(--space-xs);
+    border-radius: inherit;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+.content:not(:last-child) {
+    padding-right: var(--space-3xs);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.link:hover {
+    background: var(--color-selected);
+    color: var(--color-accent-text);
+}
+
+.link:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 var(--space-2xs);
+    border: 0;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.remove:hover {
+    background: var(--color-danger-subtle);
+    color: var(--color-danger);
+}
+
+.remove:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+/* An accent ring and the selected fill */
+.highlighted {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    background: var(--color-selected);
+}
+
+.highlighted .content {
+    color: var(--color-accent-text);
+}
