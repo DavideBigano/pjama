@@ -56,6 +56,13 @@ TypeScript, set up as an Nx monorepo on pnpm workspaces. Apps live in `src/apps/
 
 **Modern idioms** — Use modern TS/JS APIs, libraries and idioms.
 
+**Errors: classes for recovery, codes for detail** — Keep a small set of error classes (roughly 3–7) and put the specific failure in a string `code`:
+- **When to add a class** — Only when the caller recovers differently (retry, refresh the token, show it to the user) or the error carries its own typed data. Otherwise add a `code` to an existing class. (Yes: [`AuthError` with `code: "TOKEN_EXPIRED" | "INVALID_SIGNATURE"`, `RateLimitError` with `retryAfterMs: number`] / No: [`TokenExpiredError` and `InvalidSignatureError` handled the same way, or a single `LibError` with optional `retryAfterMs?` and `fieldErrors?`])
+- **Base class** — Every error extends one base error. This is especially useful in libraries so callers can tell them apart from runtime crashes such as `TypeError` or other libraries'.
+- **Discriminant** — Give each class a literal `readonly kind`, so callers can narrow a union of the library's errors with `switch (error.kind)`. `instanceof` breaks across realms, workers and duplicate copies of the package.
+- **Cause** — When wrapping another error, pass it as `{ cause: error }`.
+- **Open-ended codes** — New codes can arrive in minor releases: document that callers need a fallback for codes they don't know, and never require an exhaustive check on `code`.
+
 ### React conventions
 
 **Functional components** — Use functional components, never class components.
